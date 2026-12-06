@@ -119,11 +119,11 @@ function initForm() {
 const AI_KNOWLEDGE = [
     {
         keywords: ['language', 'languages', 'code in', 'program'],
-        answer: "He's most comfortable in <strong>Python, JavaScript, and SQL</strong>, with working experience in HTML/CSS, MATLAB, and Next.js. Python is his go-to for data work; JS/Next.js for full-stack projects."
+        answer: "He's most comfortable in <strong>Python, JavaScript, and SQL</strong>, with working experience in TypeScript, HTML/CSS, MATLAB, and Next.js. Python is his go-to for data work; JS/Next.js for full-stack projects."
     },
     {
         keywords: ['skill', 'skills', 'tech stack', 'technolog', 'tools', 'know'],
-        answer: "His stack spans a few areas: <strong>Languages</strong> — Python, SQL, JavaScript, HTML/CSS, MATLAB. <strong>Data</strong> — Pandas, NumPy, PostgreSQL, Tableau, Excel, Jupyter. <strong>Web</strong> — Next.js, NextAuth.js, Vercel. <strong>Tools</strong> — Git, GitHub, VS Code, Adobe Creative Suite, plus CAD tools like Fusion 360 and AutoCAD."
+        answer: "His stack spans a few areas: <strong>Languages and SQL</strong> — Python, SQL (CTEs, window functions, joins), JavaScript, TypeScript, HTML/CSS, MATLAB. <strong>Data and ML</strong> — Pandas, NumPy, Matplotlib, PostgreSQL, SQLAlchemy, relational schema design, data cleaning, scikit-learn, XGBoost, LightGBM, SHAP, MLflow, and Jupyter. <strong>BI and web</strong> — Tableau, Power BI, Excel (PivotTables and Power Query), Recharts, REST APIs, FastAPI, Next.js, NextAuth.js, and Vercel. <strong>Tools</strong> — Docker, Cloudflare Workers AI, Codex, Claude Code, Git, GitHub, VS Code, Adobe Creative Suite, and CAD tools like Fusion 360 and AutoCAD."
     },
     {
         keywords: ['name', 'year'],
@@ -135,7 +135,7 @@ const AI_KNOWLEDGE = [
     },
     {
         keywords: ['project', 'projects', 'built', 'build', 'portfolio'],
-        answer: "He's built a few things: a full-stack <strong>Spotify Personality</strong> web app (Next.js + Spotify OAuth), a <strong>Flight Delay & Airline Performance</strong> analytics pipeline on 5.2M+ flights (Python/PostgreSQL/Tableau), a 3D-printed <strong>Universal Toy Car</strong>, and a <strong>Heat Transfer Analysis</strong> project in MATLAB. Ask about any one by name for more detail."
+        answer: "He's built <strong>Courtside</strong>, an NBA forecasting platform, as well as a full-stack <strong>Spotify Personality</strong> web app (Next.js + Spotify OAuth), a <strong>Flight Delay & Airline Performance</strong> analytics pipeline on 5.2M+ flights (Python/PostgreSQL/Tableau), a 3D-printed <strong>Universal Toy Car</strong>, and a <strong>Heat Transfer Analysis</strong> project in MATLAB. Ask about any one by name for more detail."
     },
     {
         keywords: ['spotify'],
@@ -150,7 +150,7 @@ const AI_KNOWLEDGE = [
         answer: "The <strong>Universal Toy Car</strong> was a 4-person team project — a 3D-printed electromechanical toy car built in Fusion 360 and printed on a Bambu Lab, meeting 100% of the ID3EA course's universal-design specs."
     },
     {
-        keywords: ['heat', 'thermal', 'matlab'],
+        keywords: ['heat transfer', 'heat', 'thermal', 'matlab'],
         answer: "For <strong>Heat Transfer Analysis</strong>, he led a 5-person team through six experimental trials comparing conductive heat transfer across metal/nonmetal stacks, validating results against MATLAB-modeled simulations."
     },
     {
@@ -187,10 +187,57 @@ const AI_KNOWLEDGE = [
     }
 ];
 
+const AI_COURTSIDE = {
+    overview: "His latest project is <strong><a href='#courtside'>Courtside</a></strong>, an NBA forecasting platform built on six seasons of data: 6,399 games and nearly 3 million play-by-play events. He ingested the data into PostgreSQL and engineered rolling team and player features in pandas. The Next.js app shows live win probabilities, game replays, and SHAP explanations, with a six-tool Cloudflare Workers AI analyst for game data and forecasts.",
+    performance: "On held-out 2025–26 NBA data, <strong>Courtside</strong> predicted <strong>67.5% of pregame winners</strong> and reached <strong>77.9% accuracy across sampled in-game states</strong> using XGBoost and LightGBM. He tracked experiments in MLflow.",
+    player: "For <strong>Courtside</strong>, he trained LightGBM models with prediction ranges for points, rebounds, and assists. The scoring model achieved a mean absolute error of <strong>4.83 points</strong>, a <strong>2.7% improvement</strong> over the 10-game rolling average baseline of 4.96 points."
+};
+
+const AI_SKILL_TOPICS = [
+    {
+        pattern: /\btypescript\b/,
+        answer: "Yes. <strong>TypeScript</strong> is one of his programming skills alongside Python, SQL, JavaScript, HTML/CSS, and MATLAB."
+    },
+    {
+        pattern: /\b(?:machine learning|ml|scikit[ -]learn|sklearn|xgboost|lightgbm|shap|mlflow)\b/,
+        answer: "His machine-learning toolkit includes <strong>scikit-learn, XGBoost, LightGBM, SHAP, and MLflow</strong>. In Courtside, he used XGBoost and LightGBM for predictions, SHAP for explanations, and MLflow to track experiments."
+    },
+    {
+        pattern: /\b(?:sqlalchemy|ctes?|window functions?|joins?|relational schema(?: design)?|data cleaning)\b/,
+        answer: "His data engineering skills include <strong>PostgreSQL, SQLAlchemy, relational schema design, and data cleaning</strong>. He also uses SQL CTEs, window functions, and joins, including in his Flight Delay &amp; Airline Performance Analysis."
+    },
+    {
+        pattern: /\b(?:power\s*bi|pivot\s*tables?|power query|recharts|fastapi|rest apis?)\b/,
+        answer: "His BI and web toolkit includes <strong>Power BI, Excel (PivotTables and Power Query), Recharts, FastAPI, and REST APIs</strong>, alongside Tableau, Next.js, and Vercel."
+    },
+    {
+        pattern: /\b(?:docker|cloudflare(?: workers(?: ai)?)?|codex|claude(?: code)?)\b/,
+        answer: "His developer toolkit includes <strong>Docker, Cloudflare Workers AI, Codex, and Claude Code</strong>. For Courtside, he built a Cloudflare Workers AI analyst with six tools and used Codex to develop and test the tool calls."
+    }
+];
+
 const AI_FALLBACK = "I don't have a specific answer for that one — but you can ask me about his <strong>skills</strong>, <strong>projects</strong>, <strong>experience</strong>, or <strong>education</strong>. For anything else, the Contact section will get you a real answer from him.";
 
 function getAIAnswer(question) {
-    const q = question.toLowerCase();
+    const q = question.toLowerCase().trim();
+    const isCourtsideQuestion = /\b(?:courtside|nba|(?:latest|newest|new|most recent) project)\b/.test(q);
+
+    if (isCourtsideQuestion) {
+        if (/\b(?:player (?:scoring|predictions?|forecasts?|props|points)|mae|rebounds|assists)\b/.test(q)) {
+            return AI_COURTSIDE.player;
+        }
+        if (/\b(?:accurate|accuracy|performance|results?|metrics?|how well)\b/.test(q)) {
+            return AI_COURTSIDE.performance;
+        }
+        if (/\b(?:source|github|repo(?:sitory)?)\b/.test(q)) {
+            return 'The Courtside source is on <a href="https://github.com/nilkanth-p23/nba-platform" target="_blank" rel="noopener">GitHub</a>.';
+        }
+        return AI_COURTSIDE.overview;
+    }
+
+    const skillTopics = AI_SKILL_TOPICS.filter(topic => topic.pattern.test(q));
+    if (skillTopics.length) return skillTopics.map(topic => topic.answer).join('<br><br>');
+
     let best = null;
     let bestScore = 0;
 
@@ -222,7 +269,8 @@ function initAIChat() {
     function addMessage(text, who) {
         const el = document.createElement('div');
         el.className = 'ai-msg ' + (who === 'user' ? 'ai-user' : 'ai-bot');
-        el.innerHTML = text;
+        if (who === 'user') el.textContent = text;
+        else el.innerHTML = text;
         messages.appendChild(el);
         scrollToBottom();
     }
@@ -230,7 +278,7 @@ function initAIChat() {
     function ask(question) {
         if (!question.trim()) return;
 
-        addMessage(question.replace(/</g, '&lt;'), 'user');
+        addMessage(question, 'user');
         input.value = '';
 
         const typing = document.createElement('div');

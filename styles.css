@@ -999,6 +999,15 @@ nav.s {
   display: block;
 }
 
+.sk > i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+
 .sk span {
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -1028,6 +1037,10 @@ nav.s {
   max-width: 880px;
   background: var(--line);
   border: 1px solid var(--line);
+}
+
+.proj-featured {
+  grid-column: 1 / -1;
 }
 
 .proj {
