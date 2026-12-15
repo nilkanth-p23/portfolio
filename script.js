@@ -1,84 +1,68 @@
 'use strict';
 
-const EMAIL    = 'nilkanthpat23@gmail.com';
-const TITLES   = ['Computer Engineer.', 'Frontend Developer.', 'Data Analyst.', 'Rutgers NB Student.'];
-
-/* ── NAV SCROLL ───────────────────────────────────────────────── */
-function initNav() {
-    const nav      = document.getElementById('nav');
-    const sections = [...document.querySelectorAll('section[id]')];
-    const links    = [...document.querySelectorAll('.nav-a')];
-
-    window.addEventListener('scroll', () => {
-        nav.classList.toggle('s', scrollY > 20);
-
-        let current = sections[0]?.id;
-        sections.forEach(s => { if (scrollY >= s.offsetTop - 100) current = s.id; });
-        links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + current));
-    }, { passive: true });
-}
-
-/* ── MOBILE NAV ─────────────────────────────────────────────────
-   Toggles the hamburger drawer open/closed.
-   ─────────────────────────────────────────────────────────────── */
 function initMobileNav() {
-    const btn  = document.getElementById('ham');
-    const list = document.getElementById('navLinks');
-
+    const button = document.getElementById('ham');
+    const menu = document.getElementById('navLinks');
     const close = () => {
-        list.classList.remove('open');
-        btn.classList.remove('x');
-        document.body.style.overflow = '';
+        menu.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
     };
-
-    btn.addEventListener('click', () => {
-        const open = list.classList.toggle('open');
-        btn.classList.toggle('x', open);
-        document.body.style.overflow = open ? 'hidden' : '';
+    button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
     });
-
-    list.querySelectorAll('.nav-a').forEach(a => a.addEventListener('click', close));
-    document.addEventListener('click', e => {
-        if (!document.getElementById('nav').contains(e.target)) close();
+    menu.addEventListener('click', event => {
+        if (event.target.closest('a')) close();
     });
-}
-
-/* ── TYPEWRITER ──────────────────────────────────────────────────
-   Cycles through TITLES with a type/delete effect.
-   ─────────────────────────────────────────────────────────────── */
-function initTypewriter() {
-    const el = document.getElementById('flipText');
-    if (!el) return;
-
-    let titleIndex = 0;
-    let charIndex  = 0;
-    let isDeleting = false;
-
-    function tick() {
-        const word = TITLES[titleIndex];
-        el.textContent = word.slice(0, charIndex);
-
-        if (!isDeleting) {
-            charIndex++;
-            if (charIndex > word.length) {
-                isDeleting = true;
-                setTimeout(tick, 1400);
-                return;
-            }
-        } else {
-            charIndex--;
-            if (charIndex < 0) {
-                isDeleting  = false;
-                charIndex   = 0;
-                titleIndex  = (titleIndex + 1) % TITLES.length;
-            }
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('open')) {
+            close();
+            button.focus();
         }
-
-        setTimeout(tick, isDeleting ? 45 : 80);
-    }
-
-    tick();
+    });
 }
+
+function initPortfolioControls() {
+    const launcher = document.getElementById('openAssistant');
+    const input = document.getElementById('aiInput');
+    const focusAssistant = () => input.focus();
+    launcher.hidden = false;
+    launcher.addEventListener('click', focusAssistant);
+    document.addEventListener('keydown', event => {
+        if (event.key === '/' && !event.defaultPrevented && !event.altKey &&
+            !event.ctrlKey && !event.metaKey &&
+            !event.target.closest('input, textarea, select, [contenteditable]')) {
+            event.preventDefault();
+            focusAssistant();
+        }
+    });
+
+    const filters = document.getElementById('projectFilters');
+    const projects = [...document.querySelectorAll('.proj[data-category]')];
+    const results = document.getElementById('projectResults');
+    const buttons = [...filters.querySelectorAll('button')];
+    function filter(category) {
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+        projects.forEach(project => {
+            project.hidden = category !== 'all' && project.dataset.category !== category;
+        });
+        const count = projects.filter(project => !project.hidden).length;
+        results.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
+    }
+    filters.hidden = false;
+    filters.addEventListener('click', event => {
+        const button = event.target.closest('button[data-filter]');
+        if (button) filter(button.dataset.filter);
+    });
+    function revealCourtside() {
+        if (location.hash === '#courtside') filter('all');
+    }
+    window.addEventListener('hashchange', revealCourtside);
+    document.getElementById('aiMessages').addEventListener('click', event => {
+        if (event.target.closest('a[href="#courtside"]')) filter('all');
+    });
+    revealCourtside();
+}
+
 /* ── YEAR ────────────────────────────────────────────────────────
    Writes the current year into #yr.
    ─────────────────────────────────────────────────────────────── */
@@ -175,7 +159,7 @@ const AI_KNOWLEDGE = [
     },
     {
         keywords: ['who', 'about', 'yourself', 'you'],
-        answer: "He's a first-year Computer Engineering student at Rutgers, currently Center Director at Code Ninjas, with hands-on experience in full-stack web dev, data analysis, and rapid prototyping. Ask me about his skills, projects, or experience for specifics."
+        answer: "He's a second-year Computer Engineering student at Rutgers, currently Center Director at Code Ninjas, with hands-on experience in full-stack web dev, data analysis, and rapid prototyping. Ask me about his skills, projects, or experience for specifics."
     },
     {
         keywords: ['volunteer', 'off-tech', 'outside tech', 'community'],
@@ -310,9 +294,8 @@ function initAIChat() {
    Run all modules once the DOM is ready.
    ─────────────────────────────────────────────────────────────── */
 function init() {
-    initNav();
     initMobileNav();
-    initTypewriter();
+    initPortfolioControls();
     initYear();
     initForm();
     initAIChat();

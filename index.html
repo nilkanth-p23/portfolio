@@ -6,60 +6,173 @@
   <title>Nilkanth Patel | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" href="logo.png" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="#home" class="logo">
-    <span class="logo-text">Nilkanth Patel</span>
-  </a>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main navigation">
+  <a href="#home" class="logo"><span class="monogram" aria-hidden="true">NP</span> Nilkanth Patel</a>
   <ul id="navLinks">
-    <li><a href="#home"       class="nav-a">Home</a></li>
-    <li><a href="#about"      class="nav-a">About</a></li>
+    <li><a href="#projects" class="nav-a">Work</a></li>
+    <li><a href="#about" class="nav-a">About</a></li>
     <li><a href="#experience" class="nav-a">Experience</a></li>
-    <li><a href="#skills"     class="nav-a">Skills</a></li>
-    <li><a href="#projects"   class="nav-a">Projects</a></li>
+    <li><a href="#skills" class="nav-a">Skills</a></li>
+    <li><a href="#contact" class="nav-a">Contact</a></li>
   </ul>
-  <a href="#contact" class="btn-nav">Contact Me</a>
-  <button id="ham" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <button id="openAssistant" class="btn-nav" type="button" hidden>Ask my portfolio <kbd>/</kbd></button>
+  <button id="ham" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
 </nav>
 
-<!-- HERO -->
-<section id="home" class="hero">
+<main id="main">
+<section id="home" class="hero" aria-labelledby="home-title">
   <div class="hero-inner">
-    <p class="hero-pill">aspiring engineer, shipping data-driven products</p>
-    <h1 class="hero-name">
-      <span>Nilkanth</span>
-      <span>Patel</span>
-    </h1>
-    <p class="hero-sub">Hi, I'm a <span id="flipText" class="grad"></span><span class="cursor-blink">|</span></p>
-    <p class="hero-bio">Second-year Computer Engineering student at Rutgers University with a passion for data-driven insights and software development.</p>
+    <p class="hero-pill"><span class="status-dot"></span> Rutgers University · Computer Engineering</p>
+    <h1 id="home-title" class="hero-name">Nilkanth<br><span>Patel.</span></h1>
+    <p class="hero-bio">I build tools that make messy data useful, from predicting NBA games to finding out why flights run late.</p>
     <div class="hero-btns">
-        <a href="#projects" class="btn-primary">My Projects</a>
-        <a href="#contact"  class="btn-ghost">Get In Touch</a>
-        <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">Resume/CV</a>
+      <a href="#projects" class="btn-primary">View my work <span aria-hidden="true">↓</span></a>
+      <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">Résumé <span aria-hidden="true">↗</span></a>
     </div>
     <div class="socials">
-      <a href="https://www.linkedin.com/in/nilkanthpatel23/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="https://github.com/nilkanth-p23"              target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="mailto:nilkanthpat23&#64;gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/nilkanthpatel23/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/nilkanth-p23" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:nilkanthpat23&#64;gmail.com">Email ↗</a>
     </div>
   </div>
-  <div class="scroll-cue"><span>scroll</span><i class="fa-solid fa-chevron-down"></i></div>
+  <div class="playbook">
+    <div class="playbook-head">
+      <span>THE PLAYBOOK</span>
+      <span id="sceneLabel">01 / BASKETBALL</span>
+    </div>
+    <figure class="scene">
+      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
+      <figcaption>
+        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
+        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
+      </figcaption>
+    </figure>
+    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
+      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
+      <button type="button" data-scene="music" aria-pressed="false">Music</button>
+      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
+    </div>
+  </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects" class="projects">
+  <div class="section-heading">
+    <h2>Selected work</h2>
+    <div id="projectFilters" class="project-filters" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+      <button type="button" data-filter="web" aria-pressed="false">Web</button>
+      <button type="button" data-filter="engineering" aria-pressed="false">Engineering</button>
+    </div>
+  </div>
+  <p class="sr-only" id="projectResults" aria-live="polite"></p>
+  <div class="proj-grid">
+
+    <article class="proj proj-featured" id="courtside" data-category="data">
+      <div class="proj-top">
+        <i class="fa-solid fa-basketball" aria-hidden="true"></i>
+        <span class="ptag">Machine Learning</span>
+      </div>
+      <h3>Courtside <small>NBA Prediction Model Analysis</small></h3>
+      <div class="project-metrics">
+        <div><strong>67.5%</strong><span>Pregame accuracy</span></div>
+        <div><strong>77.9%</strong><span>In-game accuracy</span></div>
+        <div><strong>6,399</strong><span>Games analyzed</span></div>
+      </div>
+      <p class="pdate"><i class="fa-regular fa-calendar"></i> Oct. 2026 – Nov. 2026</p>
+      <p>Built an NBA forecasting platform using six seasons of data, covering 6,399 games and nearly 3 million play-by-play events. On held-out 2025–26 data, the models predicted 67.5% of pregame winners and achieved 77.9% accuracy across sampled in-game states. Its player scoring model reduced mean absolute error from 4.96 to 4.83 points compared with a 10-game rolling average. The Next.js app features live win probabilities, game replays, SHAP explanations, and a Cloudflare Workers AI analyst with six tools for game data and forecasts.</p>
+      <div class="pbadges">
+        <span><img src="icons/python.png" alt="" class="badge-img">Python</span>
+        <span><img src="icons/postgresql.png" alt="" class="badge-img">PostgreSQL</span>
+        <span><img src="icons/xgboost.png" alt="" class="badge-img logo-wide">XGBoost</span>
+        <span><img src="icons/lightgbm.svg" alt="" class="badge-img">LightGBM</span>
+        <span><img src="icons/mlflow.svg" alt="" class="badge-img logo-wide">MLflow</span>
+        <span><img src="icons/nextjs.png" alt="" class="badge-img">Next.js</span>
+        <span><img src="icons/shap.png" alt="" class="badge-img logo-wide">SHAP</span>
+        <span><img src="icons/workers-ai.svg" alt="" class="badge-img logo-light-background">Cloudflare Workers AI</span>
+        <a href="https://github.com/nilkanth-p23/nba-platform" target="_blank" rel="noopener" class="psource" aria-label="Courtside source on GitHub"><i class="fa-brands fa-github"></i> Source</a>
+      </div>
+    </article>
+
+    <article class="proj" data-category="data">
+      <div class="proj-top">
+        <i class="fa-solid fa-plane" aria-hidden="true"></i>
+        <span class="ptag">Data Analysis</span>
+      </div>
+      <h3>Flight Delay & Airline Performance Analysis</h3>
+      <p class="pdate"><i class="fa-regular fa-calendar"></i> Mar. 2026 – Apr. 2026</p>
+      <p>Built an end-to-end analytics pipeline on 5.2M+ U.S. flights using official BTS government data, designing a normalized PostgreSQL database, writing 8 advanced SQL queries, and publishing a 3-page Tableau dashboard that identified Late Aircraft cascading delays as the #1 disruption cause at 41.2% across 6 major carriers.</p>
+      <div class="pbadges">
+        <span><img src="icons/python-original.svg" alt="Python" class="badge-img">Python</span>
+        <span><img src="icons/pandas.png" alt="" class="badge-img">Pandas</span>
+        <span><img src="icons/postgresql.png" alt="PostgreSQL" class="badge-img">PostgreSQL</span>
+        <span><img src="icons/sql.png" alt="SQL" class="badge-img">SQL</span>
+        <span><img src="icons/tableau.png" alt="Tableau" class="badge-img">Tableau</span>
+        <a href="https://github.com/nilkanth-p23/flight-delay-analysis" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
+      </div>
+    </article>
+
+    <article class="proj" data-category="web">
+      <div class="proj-top">
+        <i class="fa-solid fa-music" aria-hidden="true"></i>
+        <span class="ptag">Full-Stack Web</span>
+      </div>
+      <h3>Spotify Personality</h3>
+      <p class="pdate"><i class="fa-regular fa-calendar"></i> Apr. 2026</p>
+      <p>Built a full-stack music personality web app authenticating users via Spotify OAuth 2.0, engineering 3 Next.js API routes to process top artists, tracks, and playlists, and deploying a responsive multi-page UI on Vercel that analyzes listening history across 8 personality archetypes to generate a shareable music identity profile.</p>
+      <div class="pbadges">
+        <span><img src="icons/nextjs.png" alt="Next.js" class="badge-img">Next.js</span>
+        <span><img src="icons/spotify.png" alt="Spotify API" class="badge-img">Spotify API</span>
+        <span><img src="icons/nextauthjs.png" alt="NextAuth.js" class="badge-img">NextAuth.js</span>
+        <span><img src="icons/vercel.png" alt="Vercel" class="badge-img">Vercel</span>
+        <a href="https://github.com/nilkanth-p23/spotify-personality" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
+      </div>
+    </article>
+
+    <article class="proj" data-category="engineering">
+      <div class="proj-top">
+        <i class="fa-solid fa-car" aria-hidden="true"></i>
+        <span class="ptag">Engineering</span>
+      </div>
+      <h3>Universal Toy Car</h3>
+      <p class="pdate"><i class="fa-regular fa-calendar"></i> Sept. 2025 – Dec. 2025</p>
+      <p>Spearheaded a four-person team to engineer a 3D-printed electromechanical toy car that met 100% of performance and universal design specifications for the ID3EA course.</p>
+      <div class="pbadges">
+        <span><img src="icons/fusion.png" alt="Fusion 360" class="badge-img">Fusion 360</span>
+        <span><img src="icons/bambulab.png" alt="Bambu Lab" class="badge-img">Bambu Lab</span>
+      </div>
+      <a href="https://github.com/nilkanth-p23/universal-design-proj" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
+    </article>
+
+    <article class="proj" data-category="engineering">
+      <div class="proj-top">
+        <i class="fa-solid fa-temperature-half" aria-hidden="true"></i>
+        <span class="ptag">Engineering</span>
+      </div>
+      <h3>Heat Transfer Analysis</h3>
+      <p class="pdate"><i class="fa-regular fa-calendar"></i> Jan. 2026 – Apr. 2026</p>
+      <p>Spearheaded a five-person team to design and execute six experimental trials comparing conductive heat transfer across stacked metal and nonmetal configurations, validating thermal simulations against hot plate data using MATLAB-generated analysis.</p>
+      <div class="pbadges">
+        <span><img src="icons/matlab-original.svg" alt="MATLAB" class="badge-img">MATLAB</span>
+        <a href="https://github.com/nilkanth-p23/heat-transfer-project" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
+      </div>
+    </article>
+
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about" class="about">
   <div class="about-top">
-    <p class="label">— About Me</p>
-    <h2>A Little About Me</h2>
+    <h2>About me</h2>
   </div>
 
   <div class="about-grid">
@@ -75,24 +188,21 @@
 
       <p>Before that, I completed an engineering internship with <strong>NJIT's STEMx</strong> program, where I cut design iteration time from <strong>2 weeks to 5 days</strong> and shipped <strong>3 production-ready prototypes</strong> across 3D printing, laser cutting, and robotics.</p>
 
-      <div class="callout">
-        <i class="fa-solid fa-star-of-life"></i>
-        <span>Deeply committed to my work — investing creativity and precision into every project.</span>
-      </div>
+      <p class="education-note"><strong>Rutgers University–New Brunswick</strong><br>B.S. in Computer Engineering · Expected May 2028</p>
     </div>
 
-    <div class="ai-widget">
+    <aside class="ai-widget" id="assistant" aria-labelledby="assistant-title">
       <div class="ai-bar">
         <div class="ai-bar-left">
           <span class="ai-dot"></span>
-          <span class="ai-title">Ask about me</span>
+          <h3 class="ai-title" id="assistant-title">Ask my portfolio</h3>
         </div>
-        <span class="ai-badge">AI</span>
+        <span class="ai-badge">Portfolio Q&amp;A</span>
       </div>
 
-      <div class="ai-messages" id="aiMessages">
+      <div class="ai-messages" id="aiMessages" role="log" aria-label="Conversation">
         <div class="ai-msg ai-bot">
-          Hi there! I'm an AI assistant trained on Nilkanth’s background, projects, and skills. Ask me anything to learn more about his work like <em>"What languages does he know?"</em> or <em>"Tell me about his latest project."</em>
+          Ask me about Courtside, my technical skills, or what I do at Code Ninjas.
         </div>
       </div>
 
@@ -105,18 +215,16 @@
       </div>
 
       <form class="ai-input-row" id="aiForm">
-        <input type="text" id="aiInput" placeholder="Ask a question…" autocomplete="off" maxlength="200">
-        <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+        <input type="text" id="aiInput" aria-label="Your question" placeholder="Ask a question…" autocomplete="off" maxlength="200">
+        <button type="submit" aria-label="Send question">↑</button>
       </form>
-    </div>
+    </aside>
   </div>
 </section>
 
 <!-- EXPERIENCE -->
 <section id="experience" class="experience alt">
-  <p class="label">— Where I've Worked</p>
   <h2>Experience</h2>
-  <p class="sub">Roles where I've put engineering and leadership to work.</p>
 
   <div class="exp-list">
 
@@ -209,9 +317,7 @@
 
 <!-- SKILLS -->
 <section id="skills" class="skills alt">
-  <p class="label">— What I Know</p>
-  <h2>My Skills</h2>
-  <p class="sub">Technologies and tools I work with...</p>
+  <h2>Toolkit</h2>
 
   <div class="skill-groups">
 
@@ -290,106 +396,10 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="projects">
-  <p class="label">— What I've Built</p>
-  <h2>My Projects</h2>
-  <p class="sub">Showcasing my passion for engineering and innovation</p>
-  <div class="proj-grid">
-
-    <article class="proj proj-featured" id="courtside">
-      <div class="proj-top">
-        <span class="pnum">01</span>
-        <span class="ptag">Machine Learning</span>
-      </div>
-      <h3>Courtside – NBA Prediction Model Analysis</h3>
-      <p class="pdate"><i class="fa-regular fa-calendar"></i> Oct. 2026 – Nov. 2026</p>
-      <p>Built an NBA forecasting platform using six seasons of data, covering 6,399 games and nearly 3 million play-by-play events. On held-out 2025–26 data, the models predicted 67.5% of pregame winners and achieved 77.9% accuracy across sampled in-game states. Its player scoring model reduced mean absolute error from 4.96 to 4.83 points compared with a 10-game rolling average. The Next.js app features live win probabilities, game replays, SHAP explanations, and a Cloudflare Workers AI analyst with six tools for game data and forecasts.</p>
-      <div class="pbadges">
-        <span><img src="icons/python.png" alt="" class="badge-img">Python</span>
-        <span><img src="icons/postgresql.png" alt="" class="badge-img">PostgreSQL</span>
-        <span><img src="icons/xgboost.png" alt="" class="badge-img logo-wide">XGBoost</span>
-        <span><img src="icons/lightgbm.svg" alt="" class="badge-img">LightGBM</span>
-        <span><img src="icons/mlflow.svg" alt="" class="badge-img logo-wide">MLflow</span>
-        <span><img src="icons/nextjs.png" alt="" class="badge-img">Next.js</span>
-        <span><img src="icons/shap.png" alt="" class="badge-img logo-wide">SHAP</span>
-        <span><img src="icons/workers-ai.svg" alt="" class="badge-img logo-light-background">Cloudflare Workers AI</span>
-        <a href="https://github.com/nilkanth-p23/nba-platform" target="_blank" rel="noopener" class="psource" aria-label="Courtside source on GitHub"><i class="fa-brands fa-github"></i> Source</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <span class="pnum">02</span>
-        <span class="ptag">Data Analysis</span>
-      </div>
-      <h3>Flight Delay & Airline Performance Analysis</h3>
-      <p class="pdate"><i class="fa-regular fa-calendar"></i> Mar. 2026 – Apr. 2026</p>
-      <p>Built an end-to-end analytics pipeline on 5.2M+ U.S. flights using official BTS government data, designing a normalized PostgreSQL database, writing 8 advanced SQL queries, and publishing a 3-page Tableau dashboard that identified Late Aircraft cascading delays as the #1 disruption cause at 41.2% across 6 major carriers.</p>
-      <div class="pbadges">
-        <span><img src="icons/python-original.svg" alt="Python" class="badge-img">Python</span>
-        <span><img src="icons/pandas.png" alt="" class="badge-img">Pandas</span>
-        <span><img src="icons/postgresql.png" alt="PostgreSQL" class="badge-img">PostgreSQL</span>
-        <span><img src="icons/sql.png" alt="SQL" class="badge-img">SQL</span>
-        <span><img src="icons/tableau.png" alt="Tableau" class="badge-img">Tableau</span>
-        <a href="https://github.com/nilkanth-p23/flight-delay-analysis" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <span class="pnum">03</span>
-        <span class="ptag">Full-Stack Web</span>
-      </div>
-      <h3>Spotify Personality</h3>
-      <p class="pdate"><i class="fa-regular fa-calendar"></i> Apr. 2026</p>
-      <p>Built a full-stack music personality web app authenticating users via Spotify OAuth 2.0, engineering 3 Next.js API routes to process top artists, tracks, and playlists, and deploying a responsive multi-page UI on Vercel that analyzes listening history across 8 personality archetypes to generate a shareable music identity profile.</p>
-      <div class="pbadges">
-        <span><img src="icons/nextjs.png" alt="Next.js" class="badge-img">Next.js</span>
-        <span><img src="icons/spotify.png" alt="Spotify API" class="badge-img">Spotify API</span>
-        <span><img src="icons/nextauthjs.png" alt="NextAuth.js" class="badge-img">NextAuth.js</span>
-        <span><img src="icons/vercel.png" alt="Vercel" class="badge-img">Vercel</span>
-        <a href="https://github.com/nilkanth-p23/spotify-personality" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
-      </div>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <span class="pnum">04</span>
-        <span class="ptag">Engineering</span>
-      </div>
-      <h3>Universal Toy Car</h3>
-      <p class="pdate"><i class="fa-regular fa-calendar"></i> Sept. 2025 – Dec. 2025</p>
-      <p>Spearheaded a four-person team to engineer a 3D-printed electromechanical toy car that met 100% of performance and universal design specifications for the ID3EA course.</p>
-      <div class="pbadges">
-        <span><img src="icons/fusion.png" alt="Fusion 360" class="badge-img">Fusion 360</span>
-        <span><img src="icons/bambulab.png" alt="Bambu Lab" class="badge-img">Bambu Lab</span>
-      </div>
-      <a href="https://github.com/nilkanth-p23/universal-design-proj" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
-    </article>
-
-    <article class="proj">
-      <div class="proj-top">
-        <span class="pnum">05</span>
-        <span class="ptag">Engineering</span>
-      </div>
-      <h3>Heat Transfer Analysis</h3>
-      <p class="pdate"><i class="fa-regular fa-calendar"></i> Jan. 2026 – Apr. 2026</p>
-      <p>Spearheaded a five-person team to design and execute six experimental trials comparing conductive heat transfer across stacked metal and nonmetal configurations, validating thermal simulations against hot plate data using MATLAB-generated analysis.</p>
-      <div class="pbadges">
-        <span><img src="icons/matlab-original.svg" alt="MATLAB" class="badge-img">MATLAB</span>
-        <a href="https://github.com/nilkanth-p23/heat-transfer-project" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
-      </div>
-    </article>
-
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact" class="contact alt">
   <div class="contact-left">
-    <p class="label">— Get In Touch</p>
-    <h2>Stay in Touch!</h2>
+    <h2>Let’s talk.</h2>
     <div class="clinks">
       <a href="https://www.linkedin.com/in/nilkanthpatel23/" target="_blank" rel="noopener" class="clink"><span class="cicon"><i class="fa-brands fa-linkedin-in"></i></span>LinkedIn</a>
       <a href="https://github.com/nilkanth-p23"              target="_blank" rel="noopener" class="clink"><span class="cicon"><i class="fa-brands fa-github"></i></span>GitHub</a>
@@ -419,11 +429,14 @@
   </form>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <p>Built by Nilkanth Patel &copy;<span id="yr"></span></p>
 </footer>
 
 <script src="script.js"></script>
+<script src="playbook.js"></script>
 </body>
 </html>
