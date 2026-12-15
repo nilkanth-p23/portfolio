@@ -434,130 +434,18 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
 .project-signal:hover { border-color: var(--accent); }
 .shot-transition { display: none; }
 [data-basketball-intro] .shot-transition {
-  display: block;
+  display: grid;
+  place-items: center;
   position: fixed;
   inset: 0;
   z-index: 8;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 48% 44%, #2b3340, #111315 73%);
-  --player-width: clamp(168px, min(34vw, 37vh), 335px);
-  --player-left: clamp(0px, 5.5vw, 100px);
-  --ready-x: calc(var(--player-left) + var(--player-width) * .72 - 50vw);
-  --ready-y: calc(41vh - var(--player-width) * 1.33);
-  --release-x: calc(var(--player-left) + var(--player-width) * .86 - 50vw);
-  --release-y: calc(36vh - var(--player-width) * 1.47);
-  animation: portfolio-reveal .46s 2.57s ease both;
+  background: #111214;
 }
-.shot-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, #a9c9ee48 1px, transparent 1.4px);
-  background-size: 27px 27px;
-  mask-image: radial-gradient(ellipse, #000 12%, transparent 72%);
-}
-.shot-trail i {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #acd2ff;
-  box-shadow: 0 0 11px #a7caff;
-  animation: shot-trace .77s var(--at) ease-out both;
-}
-.shot-trail i:nth-child(1) { --x: calc(50% + var(--release-x)); --y: calc(50% + var(--release-y)); --at: .59s; }
-.shot-trail i:nth-child(2) { --x: calc(54% + var(--release-x)); --y: calc(46% + var(--release-y)); --at: .72s; }
-.shot-trail i:nth-child(3) { --x: calc(30% + (50% + var(--release-x)) * .4); --y: 25%; --at: .96s; }
-.shot-trail i:nth-child(4) { --x: 48%; --y: 31%; --at: 1.22s; }
-.shot-lock {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(125px, 22vmin, 220px);
-  aspect-ratio: 1;
-  border: 1px solid #a7caff8f;
-  border-radius: 50%;
-  outline: 1px dashed #a7caff4d;
-  outline-offset: 9px;
-  animation: shot-lock .8s 1.37s ease-out both;
-}
-.shot-player {
-  position: absolute;
-  left: var(--player-left);
-  bottom: 9vh;
-  width: var(--player-width);
-  aspect-ratio: 2 / 3;
-  transform-origin: bottom center;
-  animation: player-jump 2.1s both;
-}
-.shot-pose { position: absolute; inset: 0; background: center / contain no-repeat; }
-.shot-pose-ready {
-  background-image: url("files/intro-shot-ready.webp");
-  animation: ready-pose .54s steps(1, end) both;
-}
-.shot-pose-release {
-  background-image: url("files/intro-shot-release.webp");
-  animation: release-pose .54s steps(1, end) both;
-}
-.shot-ball {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 150vmax;
-  aspect-ratio: 1;
-  margin: -75vmax 0 0 -75vmax;
-  animation: portfolio-shot 2.62s both;
-}
-.shot-ball-spin {
-  width: 100%;
-  height: 100%;
-  background: url("files/intro-basketball.webp") center / contain no-repeat;
-  animation: shot-backspin .46s .54s linear 4 both;
-}
-.shot-transition::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  animation: shot-match-cut .43s 2.14s both;
-}
-@keyframes player-jump {
-  0% { opacity: 0; transform: translateY(7px); }
-  12% { opacity: 1; transform: translateY(0); }
-  20% { transform: scaleY(.96); }
-  32% { transform: translateY(-5vh); }
-  54% { transform: translateY(0); }
-  73% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes ready-pose { from { opacity: 1; } to { opacity: 0; } }
-@keyframes release-pose { from { opacity: 0; } to { opacity: 1; } }
-@keyframes portfolio-shot {
-  0% { transform: translate(var(--ready-x), var(--ready-y)) scale(.038); opacity: 0; }
-  10% { transform: translate(var(--ready-x), var(--ready-y)) scale(.038); opacity: 1; }
-  21% { transform: translate(var(--release-x), var(--release-y)) scale(.044); }
-  36% { transform: translate(calc(var(--release-x) * .43), min(-23vh, calc(var(--release-y) - 7vh))) scale(.068); }
-  49% { transform: translate(0, -16vh) scale(.088); }
-  62% { transform: translate(0, 0) scale(.14); animation-timing-function: cubic-bezier(.54, .05, .78, .46); }
-  100% { transform: translate(0, 0) scale(1.16); }
-}
-@keyframes shot-backspin { to { transform: rotate(-1turn); } }
-@keyframes shot-trace {
-  0%, 100% { opacity: 0; transform: scale(.5); }
-  24% { opacity: .85; transform: scale(1); }
-}
-@keyframes shot-lock {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
-  38% { opacity: .75; }
-  to { opacity: 0; transform: translate(-50%, -50%) scale(1.65); }
-}
-@keyframes shot-match-cut { from { opacity: 0; } to { opacity: 1; } }
-@keyframes portfolio-reveal {
-  from { opacity: 1; }
-  to { opacity: 0; visibility: hidden; }
-}
+.shot-transition video { width: 100%; height: 100%; object-fit: contain; }
+.shot-transition.is-revealing { animation: portfolio-reveal .38s ease both; }
+@keyframes portfolio-reveal { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) {
   .monogram-letters, .monogram-chart { transition: none; }
   [data-basketball-intro] .shot-transition { display: none; }
