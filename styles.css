@@ -441,7 +441,13 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
   overflow: hidden;
   pointer-events: none;
   background: radial-gradient(ellipse at 48% 44%, #2b3340, #111315 73%);
-  animation: portfolio-reveal .45s 2.08s ease both;
+  --player-width: clamp(168px, min(34vw, 37vh), 335px);
+  --player-left: clamp(0px, 5.5vw, 100px);
+  --ready-x: calc(var(--player-left) + var(--player-width) * .72 - 50vw);
+  --ready-y: calc(41vh - var(--player-width) * 1.33);
+  --release-x: calc(var(--player-left) + var(--player-width) * .86 - 50vw);
+  --release-y: calc(36vh - var(--player-width) * 1.47);
+  animation: portfolio-reveal .46s 2.57s ease both;
 }
 .shot-grid {
   position: absolute;
@@ -461,11 +467,10 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
   box-shadow: 0 0 11px #a7caff;
   animation: shot-trace .77s var(--at) ease-out both;
 }
-.shot-trail i:nth-child(1) { --x: 8%; --y: 60%; --at: .21s; }
-.shot-trail i:nth-child(2) { --x: 18%; --y: 46%; --at: .33s; }
-.shot-trail i:nth-child(3) { --x: 29%; --y: 36%; --at: .47s; }
-.shot-trail i:nth-child(4) { --x: 40%; --y: 32%; --at: .63s; }
-.shot-trail i:nth-child(5) { --x: 48%; --y: 35%; --at: .82s; }
+.shot-trail i:nth-child(1) { --x: calc(50% + var(--release-x)); --y: calc(50% + var(--release-y)); --at: .59s; }
+.shot-trail i:nth-child(2) { --x: calc(54% + var(--release-x)); --y: calc(46% + var(--release-y)); --at: .72s; }
+.shot-trail i:nth-child(3) { --x: calc(30% + (50% + var(--release-x)) * .4); --y: 25%; --at: .96s; }
+.shot-trail i:nth-child(4) { --x: 48%; --y: 31%; --at: 1.22s; }
 .shot-lock {
   position: absolute;
   top: 50%;
@@ -476,7 +481,25 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
   border-radius: 50%;
   outline: 1px dashed #a7caff4d;
   outline-offset: 9px;
-  animation: shot-lock .8s .98s ease-out both;
+  animation: shot-lock .8s 1.37s ease-out both;
+}
+.shot-player {
+  position: absolute;
+  left: var(--player-left);
+  bottom: 9vh;
+  width: var(--player-width);
+  aspect-ratio: 2 / 3;
+  transform-origin: bottom center;
+  animation: player-jump 2.1s both;
+}
+.shot-pose { position: absolute; inset: 0; background: center / contain no-repeat; }
+.shot-pose-ready {
+  background-image: url("files/intro-shot-ready.webp");
+  animation: ready-pose .54s steps(1, end) both;
+}
+.shot-pose-release {
+  background-image: url("files/intro-shot-release.webp");
+  animation: release-pose .54s steps(1, end) both;
 }
 .shot-ball {
   position: absolute;
@@ -485,25 +508,42 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
   width: 150vmax;
   aspect-ratio: 1;
   margin: -75vmax 0 0 -75vmax;
+  animation: portfolio-shot 2.62s both;
+}
+.shot-ball-spin {
+  width: 100%;
+  height: 100%;
   background: url("files/intro-basketball.webp") center / contain no-repeat;
-  animation: portfolio-shot 2.12s both;
+  animation: shot-backspin .46s .54s linear 4 both;
 }
 .shot-transition::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--paper);
-  animation: shot-match-cut .42s 1.72s both;
+  animation: shot-match-cut .43s 2.14s both;
 }
+@keyframes player-jump {
+  0% { opacity: 0; transform: translateY(7px); }
+  12% { opacity: 1; transform: translateY(0); }
+  20% { transform: scaleY(.96); }
+  32% { transform: translateY(-5vh); }
+  54% { transform: translateY(0); }
+  73% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes ready-pose { from { opacity: 1; } to { opacity: 0; } }
+@keyframes release-pose { from { opacity: 0; } to { opacity: 1; } }
 @keyframes portfolio-shot {
-  0% { transform: translate(-55vw, 30vh) rotate(-120deg) scale(.055); }
-  15% { transform: translate(-34vw, -2vh) rotate(-88deg) scale(.065); }
-  27% { transform: translate(-18vw, -15vh) rotate(-59deg) scale(.073); }
-  39% { transform: translate(-5vw, -17vh) rotate(-29deg) scale(.084); }
-  48% { transform: translate(0, -11vh) rotate(-10deg) scale(.095); }
-  63% { transform: translate(0, 0) rotate(8deg) scale(.13); animation-timing-function: cubic-bezier(.54, .05, .78, .46); }
-  100% { transform: translate(0, 0) rotate(25deg) scale(1.15); }
+  0% { transform: translate(var(--ready-x), var(--ready-y)) scale(.038); opacity: 0; }
+  10% { transform: translate(var(--ready-x), var(--ready-y)) scale(.038); opacity: 1; }
+  21% { transform: translate(var(--release-x), var(--release-y)) scale(.044); }
+  36% { transform: translate(calc(var(--release-x) * .43), min(-23vh, calc(var(--release-y) - 7vh))) scale(.068); }
+  49% { transform: translate(0, -16vh) scale(.088); }
+  62% { transform: translate(0, 0) scale(.14); animation-timing-function: cubic-bezier(.54, .05, .78, .46); }
+  100% { transform: translate(0, 0) scale(1.16); }
 }
+@keyframes shot-backspin { to { transform: rotate(-1turn); } }
 @keyframes shot-trace {
   0%, 100% { opacity: 0; transform: scale(.5); }
   24% { opacity: .85; transform: scale(1); }

@@ -15,11 +15,13 @@
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
         performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
       document.documentElement.dataset.basketballIntro = '';
-      const ballImage = document.createElement('link');
-      ballImage.rel = 'preload';
-      ballImage.as = 'image';
-      ballImage.href = 'files/intro-basketball.webp';
-      document.head.append(ballImage);
+      for (const src of ['intro-shot-ready.webp', 'intro-shot-release.webp', 'intro-basketball.webp']) {
+        const image = document.createElement('link');
+        image.rel = 'preload';
+        image.as = 'image';
+        image.href = 'files/' + src;
+        document.head.append(image);
+      }
     }
   </script>
   <link rel="stylesheet" href="styles.css">
@@ -27,9 +29,13 @@
 <body>
 <div id="shotTransition" class="shot-transition" aria-hidden="true">
   <div class="shot-grid"></div>
-  <div class="shot-trail"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="shot-trail"><i></i><i></i><i></i><i></i></div>
   <div class="shot-lock"></div>
-  <div class="shot-ball"></div>
+  <div class="shot-player">
+    <div class="shot-pose shot-pose-ready"></div>
+    <div class="shot-pose shot-pose-release"></div>
+  </div>
+  <div class="shot-ball"><div class="shot-ball-spin"></div></div>
 </div>
 
 <a class="skip" href="#main">Skip to content</a>
