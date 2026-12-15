@@ -138,11 +138,11 @@ main > .skill-preview { padding-block: 15px 24px; background: var(--panel); }
 .project-filters button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 4px; padding: 6px 10px; min-height: 38px; font-size: .83rem; }
 .project-filters button:hover { border-color: var(--rust); }
 .project-filters [aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.proj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
-.proj { --project: var(--project-data); display: flex; flex-direction: column; gap: 11px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--project); border-radius: 5px; padding: clamp(17px, 2.6vw, 36px); }
+.proj-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.proj { --project: var(--project-data); grid-column: span 2; display: flex; flex-direction: column; gap: 11px; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--project); border-radius: 5px; padding: clamp(17px, 2.6vw, 36px); }
 .proj[data-category=web] { --project: var(--project-web); }
 .proj[data-category=engineering] { --project: var(--project-engineering); }
-.proj-featured { --project: var(--accent); grid-column: span 2; background: var(--feature); }
+.proj-featured { --project: var(--accent); grid-column: span 3; background: var(--feature); }
 .proj-top { display: flex; align-items: center; gap: 10px; color: var(--project); }
 .proj-top i { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: .78rem; }
 .ptag, .pdate { font: 500 .72rem/1.45 var(--mono); }
@@ -247,6 +247,7 @@ footer { padding: 18px var(--gutter); color: var(--muted); font: .74rem/1.5 var(
   #openAssistant { margin-left: auto; }
   .hero-name { font-size: clamp(2.85rem, 10vw, 6.5rem); }
   .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proj { grid-column: auto; }
 }
 @media (max-width: 620px) {
   .about-grid, .contact, .exp-card, .proj-grid, .skill-group { grid-template-columns: 1fr; }
@@ -338,8 +339,8 @@ html { scroll-padding-top: 82px; }
 .hero-btns .btn-primary { color: #fff; border-color: transparent; background: linear-gradient(105deg, #214b80, #3569aa); }
 .hero-btns .btn-ghost { border-color: var(--line); }
 .section-kicker { color: var(--accent); font: .75rem var(--mono); text-transform: uppercase; letter-spacing: .26em; margin-bottom: 12px; }
-.about-top h2, .section-heading h2 { font-size: 3.75rem; font-weight: 700; letter-spacing: -.065em; }
-.about-top h2 span, .section-heading h2 span { background: var(--gradient); background-clip: text; color: transparent; }
+.about-top h2, .section-heading h2 { font-size: 3.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.055em; }
+.about-top h2 span, .section-heading h2 span { display: inline-block; padding-inline-end: .08em; background: var(--gradient); background-clip: text; color: transparent; }
 .section-heading { text-align: center; }
 .about-grid { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); }
 .about-portrait { aspect-ratio: 4 / 5; }

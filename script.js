@@ -114,14 +114,21 @@ function initPortfolioControls() {
         const button = event.target.closest('button[data-filter]');
         if (button) filter(button.dataset.filter);
     });
-    function revealCourtside() {
-        if (location.hash === '#courtside') filter('all');
+    function revealHiddenProject(hash) {
+        const project = projects.find(card => '#' + card.id === hash);
+        if (!project?.hidden) return;
+        filter('all');
+        return project;
     }
-    window.addEventListener('hashchange', revealCourtside);
-    document.getElementById('aiMessages').addEventListener('click', event => {
-        if (event.target.closest('a[href="#courtside"]')) filter('all');
+    function revealHashProject() {
+        revealHiddenProject(location.hash)?.scrollIntoView();
+    }
+    window.addEventListener('hashchange', revealHashProject);
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link) revealHiddenProject(link.hash);
     });
-    revealCourtside();
+    revealHashProject();
 }
 
 /* ── YEAR ────────────────────────────────────────────────────────
