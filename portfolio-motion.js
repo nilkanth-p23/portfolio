@@ -16,7 +16,7 @@ function initHeroDots() {
         frame = 0;
         ctx.clearRect(0, 0, width, height);
         const dark = document.documentElement.dataset.theme !== 'light';
-        const color = dark ? '151, 146, 249' : '74, 69, 154';
+        const color = dark ? '150, 184, 221' : '65, 102, 145';
         const radius = 145;
         for (let col = width % 26 / 2; col < width; col += 26) {
             for (let row = height % 26 / 2; row < height; row += 26) {
@@ -116,7 +116,7 @@ function initReveals() {
             observer.unobserve(entry.target);
         });
     }, { threshold: .08 });
-    document.querySelectorAll('.about-grid, .skill-preview-head, .exp-card, .education-note, .interests .playbook, .section-heading, .proj, .skill-group, .contact-form')
+    document.querySelectorAll('.about-grid, .skill-preview-head, .exp-card, .education-note, .section-heading, .proj, .skill-group, .contact-form')
         .forEach(element => observer.observe(element));
 }
 

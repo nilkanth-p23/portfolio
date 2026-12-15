@@ -19,7 +19,7 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <nav id="nav" aria-label="Main navigation">
-  <a href="#home" class="logo"><span class="monogram" aria-hidden="true">&lt;NP/&gt;</span><span class="sr-only">Nilkanth Patel home</span></a>
+  <a href="#home" class="logo"><span class="monogram" aria-hidden="true"><span class="monogram-letters">NP</span><span class="monogram-chart"><i></i><i></i><i></i><i></i></span></span><span class="sr-only">Nilkanth Patel home</span></a>
   <ul id="navLinks">
     <li><a href="#home" class="nav-a" aria-current="location">Home</a></li>
     <li><a href="#about" class="nav-a">About</a></li>
@@ -39,6 +39,10 @@
     </div>
   </figure>
   <div class="hero-inner">
+    <a class="project-signal" href="#courtside">
+      <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      Courtside <strong>6,399 games</strong><span aria-hidden="true">↗</span>
+    </a>
     <p class="hero-pill"><span class="status-dot"></span> Data science · Software engineering</p>
     <h1 id="home-title" class="hero-name">Nilkanth <span>Patel</span></h1>
     <p class="hero-bio">I study computer engineering at Rutgers and build data products, from <a href="#courtside">NBA forecasts</a> to analyses of why flights run late.</p>
@@ -47,16 +51,19 @@
       <a href="https://github.com/nilkanth-p23" class="btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
       <a href="https://www.linkedin.com/in/nilkanthpatel23/" class="btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
     </div>
-    <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="hero-resume">Résumé ↗</a>
+    <div class="hero-extras">
+      <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="hero-resume">Résumé ↗</a>
+      <button type="button" class="music-toggle" id="musicToggle" aria-pressed="false" hidden><i class="fa-solid fa-music" aria-hidden="true"></i> <span>Play loop</span></button>
+    </div>
   </div>
 
-  <a href="#about" class="hero-scroll"><span class="scroll-mouse" aria-hidden="true"></span>Scroll</a>
+  <a href="#about" class="portfolio-open" id="portfolioOpen"><i class="fa-solid fa-basketball" aria-hidden="true"></i> Open portfolio</a>
 </section>
 
 <section id="about" class="about">
   <div class="about-top">
     <p class="section-kicker">Who I am</p>
-    <h2>About <span>Me</span></h2>
+    <h2 id="aboutTitle" tabindex="-1">About <span>Me</span></h2>
   </div>
 
   <div class="about-grid">
@@ -127,7 +134,6 @@
 <div class="profile-switch" id="profileSwitch" role="group" aria-label="Profile sections" hidden>
   <button type="button" data-panel="experience" aria-controls="experience" aria-pressed="true">Experience</button>
   <button type="button" data-panel="education" aria-controls="education" aria-pressed="false">Education</button>
-  <button type="button" data-panel="interests" aria-controls="interests" aria-pressed="false">Life</button>
 </div>
 
 <section id="experience" class="experience alt">
@@ -228,31 +234,6 @@
     <h3>Rutgers University–New Brunswick</h3>
     <p>B.S. in Computer Engineering · Expected May 2028</p>
     <p>Dean’s List · James and Edna Noe Endowed Scholarship</p>
-  </div>
-</section>
-
-<section class="interests" id="interests" aria-labelledby="interests-title">
-  <div>
-    <h2 id="interests-title">Off the clock</h2>
-    <p>I play pickup basketball, keep music on repeat, and pay more attention to flight routes than I probably should.</p>
-  </div>
-  <div class="playbook">
-    <div class="playbook-head">
-      <span>THE PLAYBOOK</span>
-      <span id="sceneLabel">01 / BASKETBALL</span>
-    </div>
-    <figure class="scene">
-      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
-      <figcaption>
-        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
-        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
-      </figcaption>
-    </figure>
-    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
-      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
-      <button type="button" data-scene="music" aria-pressed="false">Music</button>
-      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
-    </div>
   </div>
 </section>
 
@@ -402,10 +383,6 @@
         <div class="sk"><img src="icons/excel.png" alt="Excel"><span>Microsoft Excel</span></div>
         <div class="sk"><img src="icons/jupyter.png" alt="Jupyter"><span>Jupyter</span></div>
         <div class="sk"><img src="icons/sqlalchemy.png" alt="" class="logo-wide"><span>SQLAlchemy</span></div>
-        <div class="sk"><img src="icons/sql.png" alt=""><span>CTEs, Window Functions &amp; Joins</span></div>
-        <div class="sk"><img src="icons/postgresql.png" alt=""><span>Relational Schema Design</span></div>
-        <div class="sk"><img src="icons/pandas.png" alt=""><span>Data Cleaning</span></div>
-        <div class="sk"><img src="icons/excel.png" alt=""><span>PivotTables &amp; Power Query</span></div>
         <div class="sk"><img src="icons/scikit-learn.svg" alt="" class="logo-wide"><span>scikit-learn</span></div>
         <div class="sk"><img src="icons/xgboost.png" alt="" class="logo-wide"><span>XGBoost</span></div>
         <div class="sk"><img src="icons/lightgbm.svg" alt=""><span>LightGBM</span></div>
@@ -422,7 +399,6 @@
         <div class="sk"><img src="icons/git_icon.png" alt="Git"><span>Git</span></div>
         <div class="sk"><img src="icons/github.png" alt="Github"><span>Github</span></div>
         <div class="sk"><img src="icons/adobeCC.png" alt="Adobe Creative Suite"><span>Adobe Creative Suite</span></div>
-        <div class="sk"><img src="icons/fastapi.svg" alt=""><span>REST APIs</span></div>
         <div class="sk"><img src="icons/docker.svg" alt="" class="logo-wide"><span>Docker</span></div>
         <div class="sk"><img src="icons/workers-ai.svg" alt="" class="logo-light-background"><span>Cloudflare Workers AI</span></div>
         <div class="sk"><img src="icons/codex.png" alt=""><span>Codex</span></div>
@@ -485,6 +461,12 @@
   <p>&copy; <span id="yr"></span> Nilkanth Patel</p>
 </footer>
 <a class="back-to-top" id="backToTop" href="#home" aria-label="Back to top" hidden>↑</a>
+
+<div id="shotTransition" class="shot-transition" aria-hidden="true" hidden>
+  <div class="shot-court"></div>
+  <div class="shot-hoop"><span></span></div>
+  <div class="shot-ball"></div>
+</div>
 
 <script src="script.js"></script>
 <script src="playbook.js"></script>
