@@ -21,6 +21,64 @@ function initMobileNav() {
     });
 }
 
+function initTheme() {
+    const button = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    function applyTheme(light) {
+        root.dataset.theme = light ? 'light' : 'dark';
+        button.setAttribute('aria-pressed', String(light));
+        button.firstElementChild.textContent = light ? '☾' : '☀';
+    }
+
+    applyTheme(root.dataset.theme === 'light');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        applyTheme(root.dataset.theme !== 'light');
+        try {
+            localStorage.setItem('portfolio-theme', root.dataset.theme);
+        } catch {
+            // The toggle still works when storage is unavailable.
+        }
+    });
+}
+
+function initSkillPreview() {
+    const preview = document.getElementById('skillPreview');
+    const track = document.getElementById('skillTrack');
+    const viewport = document.getElementById('skillWindow');
+    const button = document.getElementById('skillMotion');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const tools = [...document.querySelectorAll('#skills .sk')];
+
+    const list = document.createElement('ul');
+    list.className = 'skill-strip';
+    tools.forEach(tool => {
+        const item = document.createElement('li');
+        const logo = tool.querySelector('img').cloneNode();
+        const name = document.createElement('span');
+        logo.alt = '';
+        name.textContent = tool.querySelector('span').textContent;
+        item.append(logo, name);
+        list.append(item);
+    });
+    const duplicate = list.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+    track.append(list, duplicate);
+
+    function updateMotion() {
+        button.hidden = reducedMotion.matches;
+        duplicate.hidden = reducedMotion.matches;
+        viewport.tabIndex = reducedMotion.matches ? 0 : -1;
+    }
+    button.addEventListener('click', () => {
+        const paused = track.classList.toggle('is-paused');
+        button.textContent = paused ? 'Play' : 'Pause';
+    });
+    reducedMotion.addEventListener('change', updateMotion);
+    updateMotion();
+    preview.hidden = false;
+}
+
 function initPortfolioControls() {
     const launcher = document.getElementById('openAssistant');
     const input = document.getElementById('aiInput');
@@ -295,6 +353,8 @@ function initAIChat() {
    ─────────────────────────────────────────────────────────────── */
 function init() {
     initMobileNav();
+    initTheme();
+    initSkillPreview();
     initPortfolioControls();
     initYear();
     initForm();

@@ -6,8 +6,13 @@
   <title>Nilkanth Patel | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="icon" href="logo.png" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,15 +28,16 @@
     <li><a href="#contact" class="nav-a">Contact</a></li>
   </ul>
   <button id="openAssistant" class="btn-nav" type="button" hidden>Ask my portfolio <kbd>/</kbd></button>
+  <button id="themeToggle" class="btn-nav theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" hidden><span aria-hidden="true">☀</span></button>
   <button id="ham" aria-label="Toggle menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span></button>
 </nav>
 
 <main id="main">
 <section id="home" class="hero" aria-labelledby="home-title">
   <div class="hero-inner">
-    <p class="hero-pill"><span class="status-dot"></span> Rutgers University · Computer Engineering</p>
-    <h1 id="home-title" class="hero-name">Nilkanth<br><span>Patel.</span></h1>
-    <p class="hero-bio">I build tools that make messy data useful, from predicting NBA games to finding out why flights run late.</p>
+    <p class="hero-pill"><span class="status-dot"></span> Data science · Software engineering</p>
+    <h1 id="home-title" class="hero-name">Nilkanth <span>Patel</span></h1>
+    <p class="hero-bio">I study computer engineering at Rutgers and build data products, from <a href="#courtside">NBA forecasts</a> to analyses of why flights run late.</p>
     <div class="hero-btns">
       <a href="#projects" class="btn-primary">View my work <span aria-hidden="true">↓</span></a>
       <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">Résumé <span aria-hidden="true">↗</span></a>
@@ -42,23 +48,21 @@
       <a href="mailto:nilkanthpat23&#64;gmail.com">Email ↗</a>
     </div>
   </div>
-  <div class="playbook">
-    <div class="playbook-head">
-      <span>THE PLAYBOOK</span>
-      <span id="sceneLabel">01 / BASKETBALL</span>
+  <figure class="portrait">
+    <div class="portrait-frame">
+      <img src="files/nilkanth-portrait.jpg" alt="Nilkanth Patel" width="1254" height="1254" fetchpriority="high">
     </div>
-    <figure class="scene">
-      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
-      <figcaption>
-        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
-        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
-      </figcaption>
-    </figure>
-    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
-      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
-      <button type="button" data-scene="music" aria-pressed="false">Music</button>
-      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
-    </div>
+    <figcaption><span>Computer Engineering</span><span>Rutgers · 2028</span></figcaption>
+  </figure>
+</section>
+
+<section class="skill-preview" id="skillPreview" aria-labelledby="skill-preview-title" hidden>
+  <div class="skill-preview-head">
+    <h2 id="skill-preview-title">Technologies I use</h2>
+    <div><button id="skillMotion" type="button">Pause</button><a href="#skills">Full toolkit ↗</a></div>
+  </div>
+  <div class="skill-window" id="skillWindow">
+    <div class="skill-track" id="skillTrack"></div>
   </div>
 </section>
 
@@ -393,6 +397,31 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<section class="interests" id="interests" aria-labelledby="interests-title">
+  <div>
+    <h2 id="interests-title">Off the clock</h2>
+    <p>I play pickup basketball, keep music on repeat, and pay more attention to flight routes than I probably should.</p>
+  </div>
+  <div class="playbook">
+    <div class="playbook-head">
+      <span>THE PLAYBOOK</span>
+      <span id="sceneLabel">01 / BASKETBALL</span>
+    </div>
+    <figure class="scene">
+      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
+      <figcaption>
+        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
+        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
+      </figcaption>
+    </figure>
+    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
+      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
+      <button type="button" data-scene="music" aria-pressed="false">Music</button>
+      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
+    </div>
   </div>
 </section>
 
