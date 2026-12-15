@@ -21,7 +21,7 @@
 <nav id="nav" aria-label="Main navigation">
   <a href="#home" class="logo"><span class="monogram" aria-hidden="true">NP</span> Nilkanth Patel</a>
   <ul id="navLinks">
-    <li><a href="#home" class="nav-a">Home</a></li>
+    <li><a href="#home" class="nav-a" aria-current="location">Home</a></li>
     <li><a href="#about" class="nav-a">About</a></li>
     <li><a href="#projects" class="nav-a">Projects</a></li>
     <li><a href="#contact" class="nav-a">Contact</a></li>
@@ -63,6 +63,10 @@
   </div>
 
   <div class="about-grid">
+    <figure class="about-portrait">
+      <img src="files/nilkanth-portrait.jpg" alt="" width="1254" height="1254" loading="lazy">
+      <figcaption><strong>Nilkanth Patel</strong><span>Computer Engineering · Rutgers</span></figcaption>
+    </figure>
     <div class="about-body">
       <div class="status-row">
         <span class="status-pill"><span class="status-dot"></span>Open to internships</span>
@@ -112,7 +116,8 @@
 <section class="skill-preview" id="skillPreview" aria-labelledby="skill-preview-title" hidden>
   <div class="skill-preview-head">
     <h2 id="skill-preview-title">Technologies I use</h2>
-    <div><button id="skillMotion" type="button">Pause</button><a href="#skills">Full toolkit ↗</a></div>
+    <button id="skillMotion" type="button" aria-label="Pause skill carousel" aria-pressed="false" title="Pause skill carousel"><span aria-hidden="true">Ⅱ</span></button>
+    <a href="#skills">Full toolkit ↗</a>
   </div>
   <div class="skill-window" id="skillWindow">
     <div class="skill-track" id="skillTrack"></div>

@@ -50,29 +50,32 @@ function initSkillPreview() {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const tools = [...document.querySelectorAll('#skills .sk')];
 
+    const seenLogos = new Set();
     const list = document.createElement('ul');
     list.className = 'skill-strip';
     tools.forEach(tool => {
+        const source = tool.querySelector('img');
+        if (seenLogos.has(source.src)) return;
+        seenLogos.add(source.src);
         const item = document.createElement('li');
-        const logo = tool.querySelector('img').cloneNode();
+        const logo = source.cloneNode();
         const name = document.createElement('span');
         logo.alt = '';
         name.textContent = tool.querySelector('span').textContent;
         item.append(logo, name);
         list.append(item);
     });
-    const duplicate = list.cloneNode(true);
-    duplicate.setAttribute('aria-hidden', 'true');
-    track.append(list, duplicate);
+    track.append(list);
 
     function updateMotion() {
         button.hidden = reducedMotion.matches;
-        duplicate.hidden = reducedMotion.matches;
         viewport.tabIndex = reducedMotion.matches ? 0 : -1;
     }
     button.addEventListener('click', () => {
         const paused = track.classList.toggle('is-paused');
-        button.textContent = paused ? 'Play' : 'Pause';
+        button.setAttribute('aria-pressed', String(paused));
+        button.title = paused ? 'Resume skill carousel' : 'Pause skill carousel';
+        button.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
     });
     reducedMotion.addEventListener('change', updateMotion);
     updateMotion();

@@ -16,7 +16,7 @@ function initHeroDots() {
         frame = 0;
         ctx.clearRect(0, 0, width, height);
         const dark = document.documentElement.dataset.theme !== 'light';
-        const color = dark ? '128, 199, 240' : '35, 96, 145';
+        const color = dark ? '151, 146, 249' : '74, 69, 154';
         const radius = 145;
         for (let col = width % 26 / 2; col < width; col += 26) {
             for (let row = height % 26 / 2; row < height; row += 26) {
@@ -64,6 +64,24 @@ function initHeroDots() {
     document.getElementById('themeToggle').addEventListener('click', schedule);
 }
 
+function initNavIndicator() {
+    const links = [...document.querySelectorAll('#navLinks a')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    let frame;
+    function update() {
+        frame = 0;
+        const active = sections.findLastIndex(section => section.getBoundingClientRect().top <= 125);
+        links.forEach((link, index) => {
+            if (index === Math.max(0, active)) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    window.addEventListener('scroll', () => {
+        if (!frame) frame = requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+}
+
 function initProfileSwitch() {
     const controls = document.getElementById('profileSwitch');
     const buttons = [...controls.querySelectorAll('button')];
@@ -102,6 +120,7 @@ function initReveals() {
         .forEach(element => observer.observe(element));
 }
 
+initNavIndicator();
 initHeroDots();
 initProfileSwitch();
 initReveals();
