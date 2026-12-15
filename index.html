@@ -19,12 +19,11 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <nav id="nav" aria-label="Main navigation">
-  <a href="#home" class="logo"><span class="monogram" aria-hidden="true">NP</span> Nilkanth Patel</a>
+  <a href="#home" class="logo"><span class="monogram" aria-hidden="true">&lt;NP/&gt;</span><span class="sr-only">Nilkanth Patel home</span></a>
   <ul id="navLinks">
     <li><a href="#home" class="nav-a" aria-current="location">Home</a></li>
     <li><a href="#about" class="nav-a">About</a></li>
     <li><a href="#projects" class="nav-a">Projects</a></li>
-    <li><a href="#contact" class="nav-a">Contact</a></li>
   </ul>
   <button id="openAssistant" class="btn-nav" type="button" hidden>Ask my portfolio <kbd>/</kbd></button>
   <button id="themeToggle" class="btn-nav theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" hidden><span aria-hidden="true">☀</span></button>
@@ -44,28 +43,29 @@
     <h1 id="home-title" class="hero-name">Nilkanth <span>Patel</span></h1>
     <p class="hero-bio">I study computer engineering at Rutgers and build data products, from <a href="#courtside">NBA forecasts</a> to analyses of why flights run late.</p>
     <div class="hero-btns">
-      <a href="#projects" class="btn-primary">View my work <span aria-hidden="true">↓</span></a>
-      <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">Résumé <span aria-hidden="true">↗</span></a>
+      <a href="mailto:nilkanthpat23&#64;gmail.com" class="btn-primary"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email Me</a>
+      <a href="https://github.com/nilkanth-p23" class="btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/nilkanthpatel23/" class="btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
     </div>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/nilkanthpatel23/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/nilkanth-p23" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="mailto:nilkanthpat23&#64;gmail.com">Email ↗</a>
-    </div>
+    <a href="files/NilkanthPatel_Resume.pdf" target="_blank" rel="noopener" class="hero-resume">Résumé ↗</a>
   </div>
 
-  <a href="#about" class="hero-scroll">Meet me <span aria-hidden="true">↓</span></a>
+  <a href="#about" class="hero-scroll"><span class="scroll-mouse" aria-hidden="true"></span>Scroll</a>
 </section>
 
 <section id="about" class="about">
   <div class="about-top">
-    <h2>About me</h2>
+    <p class="section-kicker">Who I am</p>
+    <h2>About <span>Me</span></h2>
   </div>
 
   <div class="about-grid">
     <figure class="about-portrait">
       <img src="files/nilkanth-portrait.jpg" alt="" width="1254" height="1254" loading="lazy">
-      <figcaption><strong>Nilkanth Patel</strong><span>Computer Engineering · Rutgers</span></figcaption>
+      <figcaption>
+        <div><strong>Nilkanth Patel</strong><span>Computer Engineering · Rutgers</span></div>
+        <a href="#contact">Contact</a>
+      </figcaption>
     </figure>
     <div class="about-body">
       <div class="status-row">
@@ -258,7 +258,7 @@
 
 <section id="projects" class="projects">
   <div class="section-heading">
-    <h2>Selected work</h2>
+    <div><p class="section-kicker">What I’ve built</p><h2>Featured <span>Projects</span></h2></div>
     <div id="projectFilters" class="project-filters" aria-label="Filter projects" hidden>
       <button type="button" data-filter="all" aria-pressed="true">All</button>
       <button type="button" data-filter="data" aria-pressed="false">Data &amp; ML</button>
@@ -291,8 +291,8 @@
         <span><img src="icons/nextjs.png" alt="" class="badge-img">Next.js</span>
         <span><img src="icons/shap.png" alt="" class="badge-img logo-wide">SHAP</span>
         <span><img src="icons/workers-ai.svg" alt="" class="badge-img logo-light-background">Cloudflare Workers AI</span>
-        <a href="https://github.com/nilkanth-p23/nba-platform" target="_blank" rel="noopener" class="psource" aria-label="Courtside source on GitHub"><i class="fa-brands fa-github"></i> Source</a>
       </div>
+      <a href="https://github.com/nilkanth-p23/nba-platform" target="_blank" rel="noopener" class="psource" aria-label="Courtside source on GitHub"><i class="fa-brands fa-github"></i> View code</a>
     </article>
 
     <article class="proj" data-category="data">
@@ -309,8 +309,8 @@
         <span><img src="icons/postgresql.png" alt="PostgreSQL" class="badge-img">PostgreSQL</span>
         <span><img src="icons/sql.png" alt="SQL" class="badge-img">SQL</span>
         <span><img src="icons/tableau.png" alt="Tableau" class="badge-img">Tableau</span>
-        <a href="https://github.com/nilkanth-p23/flight-delay-analysis" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
       </div>
+      <a href="https://github.com/nilkanth-p23/flight-delay-analysis" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> View code</a>
     </article>
 
     <article class="proj" data-category="web">
@@ -326,8 +326,8 @@
         <span><img src="icons/spotify.png" alt="Spotify API" class="badge-img">Spotify API</span>
         <span><img src="icons/nextauthjs.png" alt="NextAuth.js" class="badge-img">NextAuth.js</span>
         <span><img src="icons/vercel.png" alt="Vercel" class="badge-img">Vercel</span>
-        <a href="https://github.com/nilkanth-p23/spotify-personality" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
       </div>
+      <a href="https://github.com/nilkanth-p23/spotify-personality" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> View code</a>
     </article>
 
     <article class="proj" data-category="engineering">
@@ -342,7 +342,7 @@
         <span><img src="icons/fusion.png" alt="Fusion 360" class="badge-img">Fusion 360</span>
         <span><img src="icons/bambulab.png" alt="Bambu Lab" class="badge-img">Bambu Lab</span>
       </div>
-      <a href="https://github.com/nilkanth-p23/universal-design-proj" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
+      <a href="https://github.com/nilkanth-p23/universal-design-proj" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> View code</a>
     </article>
 
     <article class="proj" data-category="engineering">
@@ -355,8 +355,8 @@
       <p>Spearheaded a five-person team to design and execute six experimental trials comparing conductive heat transfer across stacked metal and nonmetal configurations, validating thermal simulations against hot plate data using MATLAB-generated analysis.</p>
       <div class="pbadges">
         <span><img src="icons/matlab-original.svg" alt="MATLAB" class="badge-img">MATLAB</span>
-        <a href="https://github.com/nilkanth-p23/heat-transfer-project" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> Source</a>
       </div>
+      <a href="https://github.com/nilkanth-p23/heat-transfer-project" target="_blank" rel="noopener" class="psource" aria-label="GitHub"><i class="fa-brands fa-github"></i> View code</a>
     </article>
 
   </div>
@@ -476,8 +476,15 @@
 </main>
 
 <footer>
-  <p>Built by Nilkanth Patel &copy;<span id="yr"></span></p>
+  <p>Want to chat? <a href="#contact">Reach out.</a></p>
+  <div class="footer-links">
+    <a href="mailto:nilkanthpat23&#64;gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <a href="https://github.com/nilkanth-p23" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    <a href="https://www.linkedin.com/in/nilkanthpatel23/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+  </div>
+  <p>&copy; <span id="yr"></span> Nilkanth Patel</p>
 </footer>
+<a class="back-to-top" id="backToTop" href="#home" aria-label="Back to top" hidden>↑</a>
 
 <script src="script.js"></script>
 <script src="playbook.js"></script>

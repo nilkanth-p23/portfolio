@@ -124,3 +124,78 @@ initNavIndicator();
 initHeroDots();
 initProfileSwitch();
 initReveals();
+
+function initHeroEntrance() {
+    const heading = document.getElementById('home-title');
+    const name = heading.textContent;
+    heading.setAttribute('aria-label', name);
+    heading.replaceChildren(...name.split(' ').map((word, index) => {
+        const group = document.createElement('span');
+        group.className = 'hero-word';
+        group.setAttribute('aria-hidden', 'true');
+        [...word].forEach((letter, position) => {
+            const glyph = document.createElement('span');
+            glyph.textContent = letter;
+            glyph.style.setProperty('--letter', index * 8 + position);
+            group.append(glyph);
+        });
+        return group;
+    }));
+}
+
+function initProjectDetails() {
+    document.querySelectorAll('.proj').forEach((card, index) => {
+        const summary = card.querySelector(':scope > p:not(.pdate)');
+        const badges = card.querySelector('.pbadges');
+        const tags = [...badges.querySelectorAll(':scope > span')];
+        const toggle = document.createElement('button');
+        const title = card.querySelector('h3').textContent.trim();
+        summary.id = 'project-summary-' + index;
+        toggle.type = 'button';
+        toggle.className = 'project-more';
+        toggle.textContent = 'Read more ⌄';
+        toggle.setAttribute('aria-label', 'Read more about ' + title);
+        toggle.setAttribute('aria-controls', summary.id);
+        toggle.setAttribute('aria-expanded', 'false');
+        summary.classList.add('project-summary');
+        summary.after(toggle);
+        toggle.addEventListener('click', () => {
+            const expanded = card.classList.toggle('is-expanded');
+            toggle.setAttribute('aria-expanded', String(expanded));
+            toggle.setAttribute('aria-label', (expanded ? 'Read less about ' : 'Read more about ') + title);
+            toggle.textContent = expanded ? 'Read less ⌃' : 'Read more ⌄';
+        });
+        new ResizeObserver(() => {
+            if (!card.classList.contains('is-expanded')) toggle.hidden = summary.scrollHeight <= summary.clientHeight + 1;
+        }).observe(summary);
+
+        if (tags.length <= 4) return;
+        const overflow = tags.slice(4);
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'project-more-tags';
+        more.textContent = '+' + overflow.length;
+        more.setAttribute('aria-label', 'Show ' + overflow.length + ' more technologies for ' + title);
+        more.setAttribute('aria-expanded', 'false');
+        overflow.forEach(tag => { tag.hidden = true; });
+        badges.append(more);
+        more.addEventListener('click', () => {
+            const expanded = more.getAttribute('aria-expanded') === 'false';
+            more.setAttribute('aria-expanded', String(expanded));
+            more.setAttribute('aria-label', expanded ? 'Show fewer technologies for ' + title : 'Show ' + overflow.length + ' more technologies for ' + title);
+            more.textContent = expanded ? '−' : '+' + overflow.length;
+            overflow.forEach(tag => { tag.hidden = !expanded; });
+        });
+    });
+}
+
+function initBackToTop() {
+    const link = document.getElementById('backToTop');
+    const update = () => { link.hidden = scrollY < innerHeight * .6; };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+}
+
+initHeroEntrance();
+initProjectDetails();
+initBackToTop();
