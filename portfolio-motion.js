@@ -1,0 +1,107 @@
+'use strict';
+
+function initHeroDots() {
+    const hero = document.getElementById('home');
+    const canvas = document.getElementById('heroDots');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let width, height, frame;
+    let x = -1000;
+    let y = -1000;
+
+    function draw() {
+        frame = 0;
+        ctx.clearRect(0, 0, width, height);
+        const dark = document.documentElement.dataset.theme !== 'light';
+        const color = dark ? '128, 199, 240' : '35, 96, 145';
+        const radius = 145;
+        for (let col = width % 26 / 2; col < width; col += 26) {
+            for (let row = height % 26 / 2; row < height; row += 26) {
+                const dx = col - x;
+                const dy = row - y;
+                const distance = Math.hypot(dx, dy);
+                const influence = distance >= radius ? 0 : (1 - distance / radius) ** 2;
+                ctx.beginPath();
+                ctx.arc(col + dx * influence * .36, row + dy * influence * .36, 1 + influence * 2.2, 0, 2 * Math.PI);
+                ctx.fillStyle = 'rgba(' + color + ', ' + (.19 + influence * .65) + ')';
+                ctx.fill();
+            }
+        }
+    }
+
+    function schedule() {
+        if (!frame) frame = requestAnimationFrame(draw);
+    }
+
+    function reset() {
+        x = y = -1000;
+        schedule();
+    }
+
+    new ResizeObserver(() => {
+        const scale = Math.min(devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        reset();
+    }).observe(canvas);
+
+    hero.addEventListener('pointermove', event => {
+        if (!pointer.matches || motion.matches || event.pointerType !== 'mouse') return;
+        const bounds = canvas.getBoundingClientRect();
+        x = event.clientX - bounds.left;
+        y = event.clientY - bounds.top;
+        schedule();
+    }, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+    motion.addEventListener('change', reset);
+    pointer.addEventListener('change', reset);
+    document.getElementById('themeToggle').addEventListener('click', schedule);
+}
+
+function initProfileSwitch() {
+    const controls = document.getElementById('profileSwitch');
+    const buttons = [...controls.querySelectorAll('button')];
+    const panels = new Map(buttons.map(button => [button.dataset.panel, document.getElementById(button.dataset.panel)]));
+
+    function select(id) {
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.panel === id)));
+        panels.forEach((panel, key) => { panel.hidden = key !== id; });
+    }
+
+    function selectFromHash() {
+        const id = location.hash.slice(1);
+        if (panels.has(id)) select(id);
+    }
+
+    controls.hidden = false;
+    select('experience');
+    selectFromHash();
+    window.addEventListener('hashchange', selectFromHash);
+    controls.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (button) select(button.dataset.panel);
+    });
+}
+
+function initReveals() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-arriving');
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: .08 });
+    document.querySelectorAll('.about-grid, .skill-preview-head, .exp-card, .education-note, .interests .playbook, .section-heading, .proj, .skill-group, .contact-form')
+        .forEach(element => observer.observe(element));
+}
+
+initHeroDots();
+initProfileSwitch();
+initReveals();

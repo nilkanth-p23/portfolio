@@ -21,10 +21,9 @@
 <nav id="nav" aria-label="Main navigation">
   <a href="#home" class="logo"><span class="monogram" aria-hidden="true">NP</span> Nilkanth Patel</a>
   <ul id="navLinks">
-    <li><a href="#projects" class="nav-a">Work</a></li>
+    <li><a href="#home" class="nav-a">Home</a></li>
     <li><a href="#about" class="nav-a">About</a></li>
-    <li><a href="#experience" class="nav-a">Experience</a></li>
-    <li><a href="#skills" class="nav-a">Skills</a></li>
+    <li><a href="#projects" class="nav-a">Projects</a></li>
     <li><a href="#contact" class="nav-a">Contact</a></li>
   </ul>
   <button id="openAssistant" class="btn-nav" type="button" hidden>Ask my portfolio <kbd>/</kbd></button>
@@ -34,6 +33,12 @@
 
 <main id="main">
 <section id="home" class="hero" aria-labelledby="home-title">
+  <canvas id="heroDots" aria-hidden="true"></canvas>
+  <figure class="portrait">
+    <div class="portrait-frame">
+      <img src="files/nilkanth-portrait.jpg" alt="Nilkanth Patel" width="1254" height="1254" fetchpriority="high">
+    </div>
+  </figure>
   <div class="hero-inner">
     <p class="hero-pill"><span class="status-dot"></span> Data science · Software engineering</p>
     <h1 id="home-title" class="hero-name">Nilkanth <span>Patel</span></h1>
@@ -48,12 +53,60 @@
       <a href="mailto:nilkanthpat23&#64;gmail.com">Email ↗</a>
     </div>
   </div>
-  <figure class="portrait">
-    <div class="portrait-frame">
-      <img src="files/nilkanth-portrait.jpg" alt="Nilkanth Patel" width="1254" height="1254" fetchpriority="high">
+
+  <a href="#about" class="hero-scroll">Meet me <span aria-hidden="true">↓</span></a>
+</section>
+
+<section id="about" class="about">
+  <div class="about-top">
+    <h2>About me</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-body">
+      <div class="status-row">
+        <span class="status-pill"><span class="status-dot"></span>Open to internships</span>
+        <span class="status-pill">New Jersey / U.S.</span>
+      </div>
+
+      <p>Second-year <strong>Computer Engineering</strong> student at <strong>Rutgers University</strong> with a startup-scrappy mindset and a growing passion for <strong>data-driven, AI-integrated</strong> software.</p>
+
+      <p>I lead operations at <strong>Code Ninjas</strong>, where I now serve as <strong>Center Director</strong> — running <strong>8–10 class blocks a week</strong> and managing a team of <strong>4–7 Senseis</strong> at a <strong>7:1 student-to-instructor ratio</strong>. I started out as a <strong>Coding Sensei</strong>, teaching kids JavaScript and Godot through the CREATE curriculum.</p>
+
+      <p>Before that, I completed an engineering internship with <strong>NJIT's STEMx</strong> program, where I cut design iteration time from <strong>2 weeks to 5 days</strong> and shipped <strong>3 production-ready prototypes</strong> across 3D printing, laser cutting, and robotics.</p>
+
+
     </div>
-    <figcaption><span>Computer Engineering</span><span>Rutgers · 2028</span></figcaption>
-  </figure>
+
+    <aside class="ai-widget" id="assistant" aria-labelledby="assistant-title">
+      <div class="ai-bar">
+        <div class="ai-bar-left">
+          <span class="ai-dot"></span>
+          <h3 class="ai-title" id="assistant-title">Ask my portfolio</h3>
+        </div>
+        <span class="ai-badge">Portfolio Q&amp;A</span>
+      </div>
+
+      <div class="ai-messages" id="aiMessages" role="log" aria-label="Conversation">
+        <div class="ai-msg ai-bot">
+          Ask me about Courtside, my technical skills, or what I do at Code Ninjas.
+        </div>
+      </div>
+
+      <div class="ai-suggestions" id="aiSuggestions">
+        <button type="button" class="ai-chip" data-q="What are his technical skills?">Skills</button>
+        <button type="button" class="ai-chip" data-q="Tell me about his projects">Projects</button>
+        <button type="button" class="ai-chip" data-q="Tell me about Courtside">Courtside</button>
+        <button type="button" class="ai-chip" data-q="What's his work experience?">Experience</button>
+        <button type="button" class="ai-chip" data-q="How can I contact him?">Contact</button>
+      </div>
+
+      <form class="ai-input-row" id="aiForm">
+        <input type="text" id="aiInput" aria-label="Your question" placeholder="Ask a question…" autocomplete="off" maxlength="200">
+        <button type="submit" aria-label="Send question">↑</button>
+      </form>
+    </aside>
+  </div>
 </section>
 
 <section class="skill-preview" id="skillPreview" aria-labelledby="skill-preview-title" hidden>
@@ -66,7 +119,138 @@
   </div>
 </section>
 
-<!-- PROJECTS -->
+<div class="profile-switch" id="profileSwitch" role="group" aria-label="Profile sections" hidden>
+  <button type="button" data-panel="experience" aria-controls="experience" aria-pressed="true">Experience</button>
+  <button type="button" data-panel="education" aria-controls="education" aria-pressed="false">Education</button>
+  <button type="button" data-panel="interests" aria-controls="interests" aria-pressed="false">Life</button>
+</div>
+
+<section id="experience" class="experience alt">
+  <h2>Experience</h2>
+
+  <div class="exp-list">
+
+    <article class="exp-card">
+      <div>
+        <div class="exp-head">
+          <span class="exp-org">Code Ninjas</span>
+          <span class="exp-loc"><i class="fa-solid fa-location-dot"></i> Marlton, NJ</span>
+        </div>
+        <div class="exp-roles">
+          <div class="exp-role">
+            <p class="exp-role-title">Center Director</p>
+            <p class="exp-role-date">March 2026 – Present</p>
+            <ul>
+              <li>Directed daily operations of a dojo running 8–10 class blocks per week across 4 days.</li>
+              <li>Managed a team of 4–7 Senseis staffed to maintain a 7:1 student-to-instructor ratio.</li>
+              <li>Drove retention and new sign-ups by building parent relationships and converting trial-session inquiries into long-term enrollments.</li>
+            </ul>
+          </div>
+          <div class="exp-role">
+            <p class="exp-role-title">Coding Sensei (Instructor)</p>
+            <p class="exp-role-date">October 2025 – March 2026</p>
+            <ul>
+              <li>Taught coding and STEM concepts through the CREATE curriculum — block-based coding (Microsoft MakeCode) through JavaScript and GDScript (Godot) as students advanced.</li>
+              <li>Sustained student motivation by creating an engaging dojo environment and delivering constructive feedback across sessions, camps, and workshops.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="exp-stats">
+        <div>
+          <div class="exp-stat-num">75–110</div>
+          <div class="exp-stat-label">Students Managed</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">4–7</div>
+          <div class="exp-stat-label">Senseis Led</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">7:1</div>
+          <div class="exp-stat-label">Student : Instructor</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">8–10</div>
+          <div class="exp-stat-label">Class Blocks / Week</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="exp-card">
+      <div>
+        <div class="exp-head">
+          <span class="exp-org">NJIT STEMx Applied Engineering Technology Program</span>
+          <span class="exp-loc"><i class="fa-solid fa-location-dot"></i> Newark, NJ</span>
+        </div>
+        <div class="exp-roles">
+          <div class="exp-role">
+            <p class="exp-role-title">Engineering Intern</p>
+            <p class="exp-role-date">July 2024</p>
+            <ul>
+              <li>Completed a hands-on internship applying rapid prototyping, robotics, and electronics to real-world design challenges in a fast-paced, cross-functional environment.</li>
+              <li>Cut design iteration time from 2 weeks to 5 days by systematizing rapid prototyping workflows across 3D printing, laser cutting, and robotics.</li>
+              <li>Delivered 3 production-ready prototypes and presented CAD-modeled work to peers and mentors, translating technical concepts for mixed technical/non-technical audiences.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="exp-stats">
+        <div>
+          <div class="exp-stat-num">2wk→5d</div>
+          <div class="exp-stat-label">Iteration Time Cut</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">3</div>
+          <div class="exp-stat-label">Prototypes Delivered</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">30+</div>
+          <div class="exp-stat-label">Peers & Mentors Presented To</div>
+        </div>
+        <div>
+          <div class="exp-stat-num">3</div>
+          <div class="exp-stat-label">Fabrication Methods</div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="education" class="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <div class="education-note">
+    <h3>Rutgers University–New Brunswick</h3>
+    <p>B.S. in Computer Engineering · Expected May 2028</p>
+    <p>Dean’s List · James and Edna Noe Endowed Scholarship</p>
+  </div>
+</section>
+
+<section class="interests" id="interests" aria-labelledby="interests-title">
+  <div>
+    <h2 id="interests-title">Off the clock</h2>
+    <p>I play pickup basketball, keep music on repeat, and pay more attention to flight routes than I probably should.</p>
+  </div>
+  <div class="playbook">
+    <div class="playbook-head">
+      <span>THE PLAYBOOK</span>
+      <span id="sceneLabel">01 / BASKETBALL</span>
+    </div>
+    <figure class="scene">
+      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
+      <figcaption>
+        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
+        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
+      </figcaption>
+    </figure>
+    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
+      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
+      <button type="button" data-scene="music" aria-pressed="false">Music</button>
+      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
+    </div>
+  </div>
+</section>
+
 <section id="projects" class="projects">
   <div class="section-heading">
     <h2>Selected work</h2>
@@ -173,153 +357,6 @@
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="about">
-  <div class="about-top">
-    <h2>About me</h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-body">
-      <div class="status-row">
-        <span class="status-pill"><span class="status-dot"></span>Open to internships</span>
-        <span class="status-pill">New Jersey / U.S.</span>
-      </div>
-
-      <p>Second-year <strong>Computer Engineering</strong> student at <strong>Rutgers University</strong> with a startup-scrappy mindset and a growing passion for <strong>data-driven, AI-integrated</strong> software.</p>
-
-      <p>I lead operations at <strong>Code Ninjas</strong>, where I now serve as <strong>Center Director</strong> — running <strong>8–10 class blocks a week</strong> and managing a team of <strong>4–7 Senseis</strong> at a <strong>7:1 student-to-instructor ratio</strong>. I started out as a <strong>Coding Sensei</strong>, teaching kids JavaScript and Godot through the CREATE curriculum.</p>
-
-      <p>Before that, I completed an engineering internship with <strong>NJIT's STEMx</strong> program, where I cut design iteration time from <strong>2 weeks to 5 days</strong> and shipped <strong>3 production-ready prototypes</strong> across 3D printing, laser cutting, and robotics.</p>
-
-      <p class="education-note"><strong>Rutgers University–New Brunswick</strong><br>B.S. in Computer Engineering · Expected May 2028</p>
-    </div>
-
-    <aside class="ai-widget" id="assistant" aria-labelledby="assistant-title">
-      <div class="ai-bar">
-        <div class="ai-bar-left">
-          <span class="ai-dot"></span>
-          <h3 class="ai-title" id="assistant-title">Ask my portfolio</h3>
-        </div>
-        <span class="ai-badge">Portfolio Q&amp;A</span>
-      </div>
-
-      <div class="ai-messages" id="aiMessages" role="log" aria-label="Conversation">
-        <div class="ai-msg ai-bot">
-          Ask me about Courtside, my technical skills, or what I do at Code Ninjas.
-        </div>
-      </div>
-
-      <div class="ai-suggestions" id="aiSuggestions">
-        <button type="button" class="ai-chip" data-q="What are his technical skills?">Skills</button>
-        <button type="button" class="ai-chip" data-q="Tell me about his projects">Projects</button>
-        <button type="button" class="ai-chip" data-q="Tell me about Courtside">Courtside</button>
-        <button type="button" class="ai-chip" data-q="What's his work experience?">Experience</button>
-        <button type="button" class="ai-chip" data-q="How can I contact him?">Contact</button>
-      </div>
-
-      <form class="ai-input-row" id="aiForm">
-        <input type="text" id="aiInput" aria-label="Your question" placeholder="Ask a question…" autocomplete="off" maxlength="200">
-        <button type="submit" aria-label="Send question">↑</button>
-      </form>
-    </aside>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="experience alt">
-  <h2>Experience</h2>
-
-  <div class="exp-list">
-
-    <article class="exp-card">
-      <div>
-        <div class="exp-head">
-          <span class="exp-org">Code Ninjas</span>
-          <span class="exp-loc"><i class="fa-solid fa-location-dot"></i> Marlton, NJ</span>
-        </div>
-        <div class="exp-roles">
-          <div class="exp-role">
-            <p class="exp-role-title">Center Director</p>
-            <p class="exp-role-date">March 2026 – Present</p>
-            <ul>
-              <li>Directed daily operations of a dojo running 8–10 class blocks per week across 4 days.</li>
-              <li>Managed a team of 4–7 Senseis staffed to maintain a 7:1 student-to-instructor ratio.</li>
-              <li>Drove retention and new sign-ups by building parent relationships and converting trial-session inquiries into long-term enrollments.</li>
-            </ul>
-          </div>
-          <div class="exp-role">
-            <p class="exp-role-title">Coding Sensei (Instructor)</p>
-            <p class="exp-role-date">October 2025 – March 2026</p>
-            <ul>
-              <li>Taught coding and STEM concepts through the CREATE curriculum — block-based coding (Microsoft MakeCode) through JavaScript and GDScript (Godot) as students advanced.</li>
-              <li>Sustained student motivation by creating an engaging dojo environment and delivering constructive feedback across sessions, camps, and workshops.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="exp-stats">
-        <div>
-          <div class="exp-stat-num">75–110</div>
-          <div class="exp-stat-label">Students Managed</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">4–7</div>
-          <div class="exp-stat-label">Senseis Led</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">7:1</div>
-          <div class="exp-stat-label">Student : Instructor</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">8–10</div>
-          <div class="exp-stat-label">Class Blocks / Week</div>
-        </div>
-      </div>
-    </article>
-
-    <article class="exp-card">
-      <div>
-        <div class="exp-head">
-          <span class="exp-org">NJIT STEMx Applied Engineering Technology Program</span>
-          <span class="exp-loc"><i class="fa-solid fa-location-dot"></i> Newark, NJ</span>
-        </div>
-        <div class="exp-roles">
-          <div class="exp-role">
-            <p class="exp-role-title">Engineering Intern</p>
-            <p class="exp-role-date">July 2024</p>
-            <ul>
-              <li>Completed a hands-on internship applying rapid prototyping, robotics, and electronics to real-world design challenges in a fast-paced, cross-functional environment.</li>
-              <li>Cut design iteration time from 2 weeks to 5 days by systematizing rapid prototyping workflows across 3D printing, laser cutting, and robotics.</li>
-              <li>Delivered 3 production-ready prototypes and presented CAD-modeled work to peers and mentors, translating technical concepts for mixed technical/non-technical audiences.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="exp-stats">
-        <div>
-          <div class="exp-stat-num">2wk→5d</div>
-          <div class="exp-stat-label">Iteration Time Cut</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">3</div>
-          <div class="exp-stat-label">Prototypes Delivered</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">30+</div>
-          <div class="exp-stat-label">Peers & Mentors Presented To</div>
-        </div>
-        <div>
-          <div class="exp-stat-num">3</div>
-          <div class="exp-stat-label">Fabrication Methods</div>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
 <section id="skills" class="skills alt">
   <h2>Toolkit</h2>
 
@@ -400,32 +437,6 @@
   </div>
 </section>
 
-<section class="interests" id="interests" aria-labelledby="interests-title">
-  <div>
-    <h2 id="interests-title">Off the clock</h2>
-    <p>I play pickup basketball, keep music on repeat, and pay more attention to flight routes than I probably should.</p>
-  </div>
-  <div class="playbook">
-    <div class="playbook-head">
-      <span>THE PLAYBOOK</span>
-      <span id="sceneLabel">01 / BASKETBALL</span>
-    </div>
-    <figure class="scene">
-      <canvas id="playCanvas" width="620" height="410" aria-hidden="true"></canvas>
-      <figcaption>
-        <div><strong id="sceneTitle">From downtown</strong><p id="sceneDescription">A jump shot drawn as a play diagram.</p></div>
-        <button type="button" id="sceneAction" hidden>Replay shot ↻</button>
-      </figcaption>
-    </figure>
-    <div class="scene-controls" id="sceneControls" aria-label="Choose an interest" hidden>
-      <button type="button" data-scene="court" aria-pressed="true">Basketball</button>
-      <button type="button" data-scene="music" aria-pressed="false">Music</button>
-      <button type="button" data-scene="flight" aria-pressed="false">Aviation</button>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
 <section id="contact" class="contact alt">
   <div class="contact-left">
     <h2>Let’s talk.</h2>
@@ -457,15 +468,14 @@
     <button type="submit" id="fsub">Send Message <i class="fa-regular fa-paper-plane"></i></button>
   </form>
 </section>
-
 </main>
 
-<!-- FOOTER -->
 <footer>
   <p>Built by Nilkanth Patel &copy;<span id="yr"></span></p>
 </footer>
 
 <script src="script.js"></script>
 <script src="playbook.js"></script>
+<script src="portfolio-motion.js"></script>
 </body>
 </html>
