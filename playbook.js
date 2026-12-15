@@ -23,7 +23,10 @@ function initBasketballEntrance() {
         clearTimeout(timeout);
         timeout = setTimeout(finish, 4300);
     }, { ...options, once: true });
-    video.addEventListener('ended', () => overlay.classList.add('is-revealing'), options);
+    video.addEventListener('ended', () => {
+        root.dataset.heroReveal = '';
+        overlay.classList.add('is-revealing');
+    }, options);
     overlay.addEventListener('animationend', event => {
         if (event.target === overlay && event.animationName === 'portfolio-reveal') finish();
     }, options);
