@@ -210,7 +210,9 @@ main > .skill-preview { padding-block: 15px 24px; background: var(--panel); }
 .exp-loc, .exp-role-date { font: .72rem/1.5 var(--mono); color: var(--muted); }
 .exp-role { margin-top: 10px; }
 .exp-role-title { font-weight: 700; }
-.exp-role ul { padding-left: 18px; margin: 5px 0; color: var(--muted); font-size: .91rem; }
+.exp-bullets { padding-left: 18px; margin: 5px 0; color: var(--muted); font-size: .91rem; }
+.exp-skills { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; margin: 8px 0 0; list-style: none; }
+.exp-skills code { display: block; padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--muted); font: .7rem/1.35 var(--mono); }
 .exp-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-self: start; }
 .exp-stats > div { border: 1px solid var(--line); padding: 10px; background: var(--panel); }
 .exp-stat-num { font: 700 1.65rem/1 var(--heading); color: var(--rust); }
