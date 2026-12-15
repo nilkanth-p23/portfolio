@@ -1,42 +1,26 @@
 'use strict';
 
 function initBasketballEntrance() {
-    const open = document.getElementById('portfolioOpen');
-    const overlay = document.getElementById('shotTransition');
-    const ball = overlay.querySelector('.shot-ball');
-    const heading = document.getElementById('aboutTitle');
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let phase = 'idle';
+    const root = document.documentElement;
+    if (!root.hasAttribute('data-basketball-intro')) return;
 
-    function revealPortfolio() {
-        if (phase !== 'shot') return;
-        phase = 'reveal';
-        if (location.hash !== open.hash) history.pushState(null, '', open.hash);
-        heading.closest('section').scrollIntoView({ behavior: 'instant' });
-        heading.focus({ preventScroll: true });
-        overlay.classList.add('is-revealing');
+    const overlay = document.getElementById('shotTransition');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const listeners = new AbortController();
+    const options = { signal: listeners.signal };
+
+    function finish() {
+        root.removeAttribute('data-basketball-intro');
+        listeners.abort();
     }
 
-    open.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || motion.matches) return;
-        event.preventDefault();
-        if (phase !== 'idle') return;
-        phase = 'shot';
-        overlay.hidden = false;
-    });
-    ball.addEventListener('animationend', revealPortfolio);
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') revealPortfolio();
-    });
-    motion.addEventListener('change', () => {
-        if (motion.matches) revealPortfolio();
-    });
     overlay.addEventListener('animationend', event => {
-        if (event.target !== overlay || phase !== 'reveal') return;
-        overlay.hidden = true;
-        overlay.classList.remove('is-revealing');
-        phase = 'idle';
-    });
+        if (event.target === overlay && event.animationName === 'portfolio-reveal') finish();
+    }, options);
+    document.addEventListener('keydown', finish, options);
+    document.addEventListener('pointerdown', finish, options);
+    window.addEventListener('scroll', finish, { ...options, passive: true, once: true });
+    motion.addEventListener('change', finish, options);
 }
 
 function initMusicToggle() {
