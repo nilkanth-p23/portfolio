@@ -125,24 +125,6 @@ initHeroDots();
 initProfileSwitch();
 initReveals();
 
-function initHeroEntrance() {
-    const heading = document.getElementById('home-title');
-    const name = heading.textContent;
-    heading.setAttribute('aria-label', name);
-    heading.replaceChildren(...name.split(' ').map((word, index) => {
-        const group = document.createElement('span');
-        group.className = 'hero-word';
-        group.setAttribute('aria-hidden', 'true');
-        [...word].forEach((letter, position) => {
-            const glyph = document.createElement('span');
-            glyph.textContent = letter;
-            glyph.style.setProperty('--letter', index * 8 + position);
-            group.append(glyph);
-        });
-        return group;
-    }));
-}
-
 function initProjectDetails() {
     document.querySelectorAll('.proj').forEach((card, index) => {
         const summary = card.querySelector(':scope > p:not(.pdate)');
@@ -196,6 +178,5 @@ function initBackToTop() {
     update();
 }
 
-initHeroEntrance();
 initProjectDetails();
 initBackToTop();

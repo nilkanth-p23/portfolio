@@ -32,7 +32,9 @@ function initBasketballEntrance() {
     }, options);
     document.addEventListener('keydown', finish, options);
     document.addEventListener('pointerdown', finish, options);
-    window.addEventListener('scroll', finish, { ...options, passive: true, once: true });
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 0) finish();
+    }, { ...options, passive: true });
     motion.addEventListener('change', finish, options);
 
     video.src = matchMedia('(orientation: portrait)').matches
