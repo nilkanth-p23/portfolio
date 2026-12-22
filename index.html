@@ -99,23 +99,22 @@
           <span class="ai-dot"></span>
           <h3 class="ai-title" id="assistant-title">Ask my portfolio</h3>
         </div>
-        <span class="ai-badge">Portfolio Q&amp;A</span>
+        <button type="button" class="ai-control" id="aiReset" aria-label="New chat" title="New chat">↺</button>
       </div>
-
-      <div class="ai-messages" id="aiMessages" role="log" aria-label="Conversation">
-        <div class="ai-msg ai-bot">
-          Ask me about Courtside, my technical skills, or what I do at Code Ninjas.
+      <div class="ai-welcome" id="aiWelcome">
+        <span class="ai-orb" aria-hidden="true"></span>
+        <p><strong>Hi, this is Nilkanth’s Chatbot!</strong></p>
+        <p>Ask me about my projects, skills, internship search, or life outside tech.</p>
+        <div class="ai-suggestions">
+          <button type="button" class="ai-chip" data-q="Internships">Internships</button>
+          <button type="button" class="ai-chip" data-q="Projects">Projects</button>
+          <button type="button" class="ai-chip" data-q="Skills">Skills</button>
+          <button type="button" class="ai-chip" data-q="Experience">Experience</button>
+          <button type="button" class="ai-chip" data-q="Hobbies">Hobbies</button>
         </div>
       </div>
-
-      <div class="ai-suggestions" id="aiSuggestions">
-        <button type="button" class="ai-chip" data-q="What are his technical skills?">Skills</button>
-        <button type="button" class="ai-chip" data-q="Tell me about his projects">Projects</button>
-        <button type="button" class="ai-chip" data-q="Tell me about Courtside">Courtside</button>
-        <button type="button" class="ai-chip" data-q="What's his work experience?">Experience</button>
-        <button type="button" class="ai-chip" data-q="How can I contact him?">Contact</button>
-      </div>
-
+      <div class="ai-messages" id="aiMessages" role="log" aria-label="Conversation" hidden></div>
+      <button type="button" class="ai-control" id="aiStop" hidden>Stop generating</button>
       <form class="ai-input-row" id="aiForm">
         <input type="text" id="aiInput" aria-label="Your question" placeholder="Ask a question…" autocomplete="off" maxlength="200">
         <button type="submit" aria-label="Send question">↑</button>
@@ -490,6 +489,8 @@
 </footer>
 <a class="back-to-top" id="backToTop" href="#home" aria-label="Back to top" hidden>↑</a>
 
+<script src="chatbotKnowledge.js"></script>
+<script src="chatbot.js"></script>
 <script src="script.js"></script>
 <script src="portfolio-motion.js"></script>
 </body>

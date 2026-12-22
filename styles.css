@@ -461,3 +461,25 @@ footer { display: grid; justify-items: center; gap: 10px; padding: 28px var(--gu
   .monogram-letters, .monogram-chart { transition: none; }
   [data-basketball-intro] .shot-transition { display: none; }
 }
+
+.ai-welcome { display: grid; justify-items: center; gap: 8px; padding: 24px 5px 15px; text-align: center; }
+.ai-welcome p + p { color: var(--muted); font-size: .85rem; }
+.ai-welcome .ai-suggestions { justify-content: center; margin: 4px 0 0; }
+.ai-orb { width: 37px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--primary-bg), var(--accent)); box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 48%, transparent); }
+.ai-control { border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); padding: 4px 8px; font-size: .73rem; }
+.ai-control:hover { border-color: var(--accent); }
+.ai-answer p { margin: 0 0 5px; }
+.ai-answer ul { margin: 4px 0 7px; padding-left: 18px; }
+.ai-answer code { color: var(--ink); background: var(--paper); padding: 1px 3px; border-radius: 3px; }
+.ai-actions, .ai-followups { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 0; }
+.ai-thinking { color: var(--muted); }
+#aiStop { margin-bottom: 7px; }
+.ai-streaming .ai-answer::after { content: '▍'; color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-welcome { animation: chat-appear .35s ease both; }
+  .ai-orb { animation: chat-pulse 2.2s ease-in-out infinite alternate; }
+  .ai-msg { animation: chat-appear .2s ease both; }
+  .ai-streaming .ai-answer::after { animation: chat-pulse .55s steps(2, jump-none) infinite alternate; }
+  @keyframes chat-appear { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes chat-pulse { to { opacity: .45; } }
+}
