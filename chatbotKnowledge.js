@@ -11,7 +11,7 @@ const AI_KNOWLEDGE = [
     },
     {
         keywords: ['name', 'year'],
-        answer: "His name is **Nilkanth Patel**, a **19-year-old** **Computer Engineering** student at **Rutgers University–New Brunswick** focused on building **data-driven systems** and scalable **web applications**. When he’s not coding in **Python** or building with **Next.js** and **PostgreSQL**, you can find him running runs on the **basketball court** or staying active outdoors. A big music fan, his daily playlist is usually on repeat with **Drake**, **Don Toliver**, and **The Weeknd**."
+        answer: "I’m **Nilkanth Patel**, a **Computer Engineering** student at **Rutgers University–New Brunswick**. I build data products, including NBA forecasts and flight-delay analysis tools."
     },
     {
         keywords: ['react', 'next.js', 'nextjs', 'frontend', 'front-end', 'web dev'],
@@ -55,11 +55,11 @@ const AI_KNOWLEDGE = [
     },
     {
         keywords: ['contact', 'email', 'reach', 'hire', 'linkedin', 'github', 'connect'],
-        answer: "Best way to reach him is through the **Contact** section below, or directly at **nilkanthpat23@gmail.com**. He's also on LinkedIn and GitHub — links are in the nav and footer."
+        answer: "**Get in touch** through the [contact form](#contact), by [email](mailto:nilkanthpat23@gmail.com), or on [LinkedIn](https://www.linkedin.com/in/nilkanthpatel23/). My project code is on [GitHub](https://github.com/nilkanth-p23)."
     },
     {
         keywords: ['who', 'about', 'yourself', 'you'],
-        answer: "He's a second-year Computer Engineering student at Rutgers, currently Center Director at Code Ninjas, with hands-on experience in full-stack web dev, data analysis, and rapid prototyping. Ask me about his skills, projects, or experience for specifics."
+        answer: "He's a Computer Engineering student at Rutgers, currently Center Director at Code Ninjas, with hands-on experience in full-stack web dev, data analysis, and rapid prototyping. Ask me about his skills, projects, or experience for specifics."
     },
     {
         keywords: ['volunteer', 'off-tech', 'outside tech', 'community'],
@@ -102,27 +102,26 @@ const AI_SKILL_TOPICS = [
 
 const CHAT_INTENTS = [
     {
-        keywords: ['internships', 'internship status', 'internship search', 'looking job', 'job search', 'looking work', 'roles applying', 'seeking internship', 'summer 2027', 'hiring', 'availability'],
+        keywords: ['internships', 'internship status', 'internship search', 'looking job', 'job search', 'looking work', 'roles applying', 'seeking internship', 'summer 2027', 'hiring', 'availability', 'data analyst internships', 'data science internships', 'data engineering internships'],
         answer: `**Summer 2027 internship search**
-- I’m actively seeking internships in **Data Science, Data Analytics, Data Engineering, and Software Engineering**.
-- I’m building data and AI projects and preparing for technical interviews while studying Computer Engineering at Rutgers.
-- [ADD TARGET ROLES / LOCATION PREFERENCES / AVAILABILITY]`,
+- I’m actively seeking internships in **Data Science, Data Analytics, and Data Engineering**.
+- I’m building data and AI projects and preparing for technical interviews while studying Computer Engineering at Rutgers.`,
         next: ['Projects', 'Skills', 'Contact']
     },
     {
-        keywords: ['interests', 'technical interests', 'passions', 'passionate', 'data storytelling', 'industry interests', 'automation'],
+        keywords: ['interests', 'technical interests', 'passions', 'passionate', 'data storytelling', 'industry interests', 'automation', 'data products', 'companies use data', 'analyze data'],
         answer: `**Technical interests**
-- Applied machine learning and sports forecasting
-- Data storytelling, automation, and interactive tools
-- [ADD SPECIFIC TECHNICAL OR INDUSTRY INTERESTS]`,
+- Building data products that help people make decisions
+- How companies collect, analyze, and use data across teams
+- Applied machine learning, NBA analytics, and data storytelling`,
         next: ['Projects', 'Skills', 'Hobbies']
     },
     {
-        keywords: ['hobbies', 'hobby', 'free time', 'outside tech', 'outside work', 'outside career', 'basketball', 'music', 'sports', 'personal interests'],
+        keywords: ['hobbies', 'hobby', 'free time', 'outside tech', 'outside work', 'outside career', 'basketball', 'music', 'sports', 'personal interests', 'aerospace', 'aviation', 'travel', 'traveling', 'travelling', 'lakers', 'lebron', 'favorite player', 'nba fan', 'nba team'],
         answer: `**Outside tech**
-- I play pickup basketball, follow the Lakers and football, and enjoy commercial aviation.
-- My playlist includes Drake, Don Toliver, and The Weeknd.
-- [ADD HOBBIES, SPORTS, MUSIC, OR EXTRACURRICULARS]`,
+- I play pickup basketball and follow the NBA. I’m a **Los Angeles Lakers** fan, and **LeBron James** is my favorite player.
+- I’m interested in aerospace and commercial aviation, and I enjoy traveling and listening to music.
+- My playlist includes Drake, Don Toliver, and The Weeknd.`,
         next: ['Interests', 'Projects', 'Education']
     },
     {
@@ -166,6 +165,8 @@ function chatTokens(text) {
 function matchChatIntent(question) {
     const tokens = chatTokens(question);
     const normalized = tokens.join(' ');
+    const personalNBA = /\b(fan|favorite|favourite|lakers|lebron|watch|follow|interest|interests)\b/.test(normalized);
+    if (/\bnba\b/.test(normalized) && personalNBA && !/\b(courtside|forecast|prediction|model)\b/.test(normalized)) return CHAT_INTENTS[2];
     if (/\b(courtside|nba|latest project|newest project|most recent project)\b/.test(normalized)) {
         let answer = AI_COURTSIDE.overview;
         if (/\b(player|scoring|mae|rebounds|assists)\b/.test(normalized)) answer = AI_COURTSIDE.player;
